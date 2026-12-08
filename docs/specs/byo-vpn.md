@@ -69,7 +69,7 @@ table fills every VPN key, so `update` never stops on them.
 | `gluetun/wireguard/.gitkeep` | New, so the mount source exists on a fresh clone. `.gitignore` swaps `gluetun/wg0.conf` for `gluetun/wireguard/*.conf`. |
 | `gluetun/vpn.env.example` | Neutral. Active keys `VPN_SERVICE_PROVIDER`, `VPN_TYPE`, `WIREGUARD_PRIVATE_KEY`, `WIREGUARD_ADDRESSES`, `OPENVPN_USER`, `OPENVPN_PASSWORD`, `SERVER_COUNTRIES`, all empty except `VPN_TYPE=wireguard`. Comments explain the three kinds and point at the gluetun provider wiki. No provider is named as a default. |
 | `docs/vpn-providers.md` | New. Short worked notes for providers people ask about: NordVPN (key from the access token), Mullvad and Proton (config file), Surfshark and PIA (OpenVPN). Each note says which kind to pick. The Nord `curl` moves here from the template and the setup guide. |
-| README, `docs/secrets.md` | VPN rows rewritten around the three kinds, linking `docs/vpn-providers.md`. |
+| README, `docs/secrets.md` | VPN rows rewritten around the three kinds, linking `docs/vpn-providers.md`. The "no account password" line is narrowed per decision 7. |
 | medialab-setup | See below. |
 
 ### medialab-setup
@@ -93,7 +93,9 @@ table fills every VPN key, so `update` never stops on them.
 - `guides.py`: provider-neutral text. The provider guide links the gluetun
   provider wiki; the key, addresses and OpenVPN guides each say where a
   provider's manual-setup page usually is and link `docs/vpn-providers.md`.
-  No Nord URL or command remains in the tool.
+  No Nord URL or command remains in the tool. The OpenVPN password guide
+  states, before the prompt, that some providers use the account password
+  here and that WireGuard avoids it.
 - Verify: when gluetun does not become healthy, the setup report shows the
   last gluetun log lines that carry `ERROR`, so an unknown provider name or
   a rejected key surfaces as gluetun's own message.
@@ -131,6 +133,16 @@ table fills every VPN key, so `update` never stops on them.
    providers' generated files use IPs, but some use hostnames. Resolving
    once at setup turns a confusing gluetun startup failure into a working
    install, and the report says it happened.
+7. **OpenVPN is supported, and may collect an account password.** Some
+   providers only work over OpenVPN in gluetun, and some of those use the
+   account login as the OpenVPN credentials. Rejected: dropping OpenVPN,
+   which locks those providers out. Rejected: allowing only providers with
+   separate service credentials, which setup cannot check. The promise in
+   `docs/secrets.md` is narrowed instead: the WireGuard kinds never collect
+   an account password; the `openvpn` kind may, the setup guide says so
+   before asking, and `docs/vpn-providers.md` recommends WireGuard wherever
+   the provider offers it. The value is stored only in the gitignored
+   `gluetun/vpn.env`, like every other secret.
 
 ## Open questions
 
@@ -142,15 +154,10 @@ table fills every VPN key, so `update` never stops on them.
 2. **The mount under a native provider.** Confirm a native provider with an
    empty `/gluetun/wireguard` mounted read-only starts normally, and that a
    stray `wg0.conf` there is ignored unless the provider is `custom`.
-3. **OpenVPN and account passwords.** `docs/secrets.md` promises no VPN
-   account password is ever collected. NordVPN and Surfshark issue separate
-   OpenVPN service credentials, but PIA and some others use the account
-   login. Options: (a) support OpenVPN and document that for those providers
-   the account password is collected and stored in `gluetun/vpn.env`;
-   (b) support OpenVPN only where the provider issues service credentials,
-   and say so in the guide; (c) drop OpenVPN, since every provider gluetun
-   supports also offers WireGuard by key or by file. Proposed: (c), which
-   keeps the promise and halves the guide text.
+3. **Which providers are OpenVPN-only in gluetun.** Decision 7 rests on some
+   providers (PIA among them) having no native WireGuard support in gluetun.
+   Confirm the list against the gluetun provider wiki and name them in
+   `docs/vpn-providers.md`.
 
 ## Test plan
 
