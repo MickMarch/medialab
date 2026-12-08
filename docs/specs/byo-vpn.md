@@ -1,6 +1,6 @@
 # Spec: Bring your own VPN
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#174
 
 ## Problem
