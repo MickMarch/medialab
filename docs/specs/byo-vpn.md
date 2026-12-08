@@ -56,8 +56,9 @@ file and never written to a service `.env`.
 | `openvpn` | gluetun provider name, OpenVPN service username and password, exit country | `VPN_SERVICE_PROVIDER=<name>`, `VPN_TYPE=openvpn`, `OPENVPN_USER`, `OPENVPN_PASSWORD`, `SERVER_COUNTRIES` | none |
 
 Every VPN key in `gluetun/vpn.env` is always present, with keys the kind does
-not use left empty. gluetun treats an empty variable as unset (open question
-1). This keeps the template the schema (`docs/decisions/0010`): the binding
+not use left empty. gluetun treats an empty variable as unset (decision 8).
+`gluetun/wireguard/wg0.conf` exists only for `wireguard_file`; gluetun reads
+it for every provider (decision 9). This keeps the template the schema (`docs/decisions/0010`): the binding
 table fills every VPN key, so `update` never stops on them.
 
 ### Repo changes
@@ -144,20 +145,40 @@ table fills every VPN key, so `update` never stops on them.
    the provider offers it. The value is stored only in the gitignored
    `gluetun/vpn.env`, like every other secret.
 
+8. **Empty means unset, and the mount is harmless when empty.** Tested on
+   the host on 2026-12-08 with throwaway `qmcgaw/gluetun:v3` containers,
+   judged by whether gluetun accepted its settings and which endpoint it
+   dialed (the tunnels themselves could not pass traffic while the live
+   stack held the same NordVPN key):
+   - `nordvpn` with `WIREGUARD_ADDRESSES=`, `OPENVPN_USER=` and
+     `OPENVPN_PASSWORD=` empty: accepted, provider defaults used.
+   - The same with an empty `/gluetun/wireguard` mounted read-only:
+     accepted.
+   - `custom` with only `wg0.conf` in the read-only mount and every other
+     VPN key empty: accepted, endpoint and port read from the file.
+   - `nordvpn` with a `wg0.conf` present in the mount: **rejected** at
+     startup (`server selection: ... endpoint port is set`). gluetun reads
+     the file for every provider, not only `custom`.
+9. **Setup owns `wg0.conf` both ways.** Because of the last result, setup and
+   `update` delete `gluetun/wireguard/wg0.conf` whenever the chosen kind is
+   not `wireguard_file`, and say so in the report. Rejected: mounting the
+   file only for `custom`, which brings back the overlay decision 2 removes.
+10. **OpenVPN-only providers.** Per the gluetun provider wiki (read
+    2026-12-08), these have no native WireGuard in gluetun: cyberghost,
+    expressvpn, giganews, hidemyass, ipvanish, perfect privacy, privado,
+    private internet access, privatevpn, purevpn, slickvpn, torguard,
+    vpnsecure, vpn unlimited, vyprvpn. Several of them (PIA, PureVPN,
+    TorGuard, CyberGhost among them) can use the `wireguard_file` kind with
+    a config from the provider or a third-party tool. Mullvad is now
+    WireGuard-only. `docs/vpn-providers.md` carries this list and, for
+    each, which kind to pick. Of the OpenVPN providers whose credentials
+    the wiki describes, NordVPN, Proton, Surfshark and Windscribe issue
+    separate service credentials; PrivateVPN and VPNSecure use the account
+    login, which is the case decision 7 covers.
+
 ## Open questions
 
-1. **Empty means unset in gluetun.** Confirm that gluetun v3 treats
-   `WIREGUARD_PRIVATE_KEY=` and `OPENVPN_USER=` as unset for a provider that
-   does not use them, rather than failing validation. If it does fail, setup
-   comments out unused keys instead of leaving them empty, and the binding
-   table learns to skip them. Test on the host before Approved.
-2. **The mount under a native provider.** Confirm a native provider with an
-   empty `/gluetun/wireguard` mounted read-only starts normally, and that a
-   stray `wg0.conf` there is ignored unless the provider is `custom`.
-3. **Which providers are OpenVPN-only in gluetun.** Decision 7 rests on some
-   providers (PIA among them) having no native WireGuard support in gluetun.
-   Confirm the list against the gluetun provider wiki and name them in
-   `docs/vpn-providers.md`.
+None.
 
 ## Test plan
 
@@ -166,6 +187,9 @@ table fills every VPN key, so `update` never stops on them.
     rendered `vpn.env` has every VPN key with the unused ones empty.
   - `wireguard_file` copies a valid file to `gluetun/wireguard/wg0.conf`
     and sets `custom`.
+  - Choosing `wireguard_key` or `openvpn` deletes an existing
+    `gluetun/wireguard/wg0.conf` and reports it (decision 9), in setup and
+    in `update`.
   - `.conf` validation: missing `PrivateKey`, missing `Address`, no `[Peer]`
     and a missing `Endpoint` each fail with a message naming the field.
   - A hostname `Endpoint` is rewritten to the resolved IP (resolver mocked)
@@ -184,9 +208,8 @@ table fills every VPN key, so `update` never stops on them.
 
 ## Rollout
 
-1. Resolve the open questions on the host.
-2. medialab-setup PR and release.
-3. Root PR: compose mount, overlay removal, `.gitkeep` and `.gitignore`,
+1. medialab-setup PR and release.
+2. Root PR: compose mount, overlay removal, `.gitkeep` and `.gitignore`,
    template, docs, and the medialab-setup pin bump.
-4. Existing installs run `update`. It infers the kind, moves a legacy
+3. Existing installs run `update`. It infers the kind, moves a legacy
    `wg0.conf`, and restarts gluetun. No manual host step.
