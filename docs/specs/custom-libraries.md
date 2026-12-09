@@ -1,6 +1,6 @@
 # Spec: custom media libraries
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#164
 
 ## Problem
@@ -233,11 +233,13 @@ drives: [
     by qBittorrent across the recreate. Rejected: always mounting a parent
     folder that never goes away, which the junction results rule out.
 
+11. **The Anime preset matches by language.** Genre Animation plus original
+    language `ja`. Chosen with the user over origin country JP, which misses
+    co-productions.
+
 ## Open questions
 
-1. Should the Anime preset's rule be genre Animation plus original language
-   `ja`, or origin country JP? Language catches co-productions that the
-   country misses. Proposed: language.
+None.
 
 ## Test plan
 
