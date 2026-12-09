@@ -159,8 +159,12 @@ drives: [
 - **Follow:** a show whose library is offline is skipped for that tick and
   is not marked checked.
 - **Jellyfin:** setup turns off real-time monitoring for libraries on a
-  removable root, and the suite never scans an offline root's path. What
-  Jellyfin's own scheduled scan does with a missing path is open question 1.
+  removable root, and the suite never scans an offline root's path.
+  Jellyfin's own scheduled scan keeps the items and watch state of a
+  missing library path (decision 9), so nothing is disabled while offline.
+- **Mounts:** only online roots are mounted (decision 10). Docker refuses to
+  create or restart a container whose bind source is missing, so an offline
+  root would otherwise stop the orchestrator and qBittorrent.
 
 ## Decisions
 
@@ -188,19 +192,50 @@ drives: [
 8. **Library sizes are cached, not computed on request.** Walking a large
    library on every `/storage` read would be slow on a gaming PC.
 
+9. **Jellyfin keeps items when a library path is missing.** Tested on the
+   host on 2026-12-09 against Jellyfin 12.3.0 with a scratch movie library
+   holding one played movie, running a library refresh and the scheduled
+   "Scan Media Library" task in two cases: the library path a dangling
+   junction, and the library path gone entirely. In both, the movie kept
+   its item id and its played state while offline and after the folder
+   came back. Setup does not need to disable a removable library in
+   Jellyfin while it is offline.
+10. **Only online roots are mounted.** Tested on the host on 2026-12-09 with
+    Docker Desktop:
+    - A bind mount on a drive letter that is not present fails
+      `compose up` (`mkdir Q:\Media: The system cannot find the path
+      specified`), and compose leaves the other services created but not
+      started.
+    - A missing folder on a present drive is created by Docker, so it would
+      look like an empty, online root (decision 7's marker covers this).
+    - A junction cannot point at an absent drive (Windows refuses to create
+      it), and a dangling junction fails `compose up` the same way, so the
+      junction idea from the first draft does not work.
+    - A junction inside an always-mounted parent folder shows in the
+      container as a symlink to a host path, which does not resolve.
+    - An existing container whose bind source went missing fails
+      `docker start`, so after a reboot with the drive unplugged, Docker's
+      restart policy alone would leave the orchestrator and qBittorrent
+      down. It starts again once the source is back.
+
+    So setup renders `docker-compose.libraries.yml` with a mount only for
+    each root whose marker is present on the host, and every start goes
+    through that render: setup, update, and a new `bin/medialab-up.sh`. The
+    stack starts at logon today through Docker Desktop and the restart
+    policy; a new host step adds a logon task that waits for the engine and
+    runs `bin/medialab-up.sh`, so a boot with a drive unplugged still starts
+    every service. An
+    unmounted root has no folder at `/storage/<root id>`, so the
+    orchestrator reports it offline with no change to detection. When a
+    root comes back, the doctor flags "online on the host, not mounted",
+    and `bin/medialab-up.sh` remounts it by recreating the orchestrator and
+    qBittorrent; a download in flight on another root is paused and resumed
+    by qBittorrent across the recreate. Rejected: always mounting a parent
+    folder that never goes away, which the junction results rule out.
+
 ## Open questions
 
-1. What does Jellyfin 12.3's scheduled library scan do when a library path
-   is missing? Does it keep the items, or remove them and their watch state?
-   This decides whether setup also has to disable a removable library in
-   Jellyfin while it is offline. To be tested on the host with a scratch
-   library before Approved.
-2. Does Docker Desktop start a container whose bind-mount source drive is
-   missing, or does `compose up` fail? If it fails, an offline root blocks
-   the whole stack. The fix would be mounting a removable root through a
-   path that always exists (for example a folder junction), to be decided
-   once tested.
-3. Should the Anime preset's rule be genre Animation plus original language
+1. Should the Anime preset's rule be genre Animation plus original language
    `ja`, or origin country JP? Language catches co-productions that the
    country misses. Proposed: language.
 
@@ -227,6 +262,8 @@ drives: [
 - **medialab-jellyfin:** lookup by name with two `tvshows` libraries; an
   unknown name returns 404.
 - **medialab-setup:**
+  - `docker-compose.libraries.yml` mounts only roots whose marker is
+    present, and a returning root is added on the next render;
   - an existing install migrates to root `main` with Movies and Shows;
   - the presets render the expected libraries;
   - the override and `LIBRARIES` render from the answers;
