@@ -1,6 +1,6 @@
 # Spec: Bring your own VPN
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#174
 
 ## Problem

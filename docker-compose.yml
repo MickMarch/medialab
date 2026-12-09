@@ -34,6 +34,11 @@ services:
       - /dev/net/tun:/dev/net/tun
     env_file:
       - ./gluetun/vpn.env
+    volumes:
+      # WireGuard config file for VPN_SERVICE_PROVIDER=custom. gluetun reads
+      # wg0.conf from here for every provider, so it is present only when the
+      # provider is custom; setup removes it otherwise. Empty is harmless.
+      - ./gluetun/wireguard:/gluetun/wireguard:ro
     environment:
       # The compose subnet is the one non-tunnel destination allowed, so the
       # completion hook can reach the orchestrator and the orchestrator can

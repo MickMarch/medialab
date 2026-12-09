@@ -133,9 +133,12 @@ image.
 
    The root `.env` holds what compose itself interpolates: the host media
    root, the compose subnet, the qBittorrent WebUI port, the search plugin
-   list. `gluetun/vpn.env` holds your VPN provider block; the example file
-   shows NordVPN and the WireGuard-file path for Mullvad, Proton, AirVPN and
-   others. No VPN account password is ever collected.
+   list. `gluetun/vpn.env` holds your VPN settings in one of three shapes,
+   depending on how your provider issues credentials: a WireGuard key, a
+   WireGuard config file (saved as `gluetun/wireguard/wg0.conf`), or an
+   OpenVPN username and password. Any provider gluetun supports works;
+   [docs/vpn-providers.md](docs/vpn-providers.md) says which shape to use for
+   common providers. The setup wizard asks this as its first VPN question.
 
    Downloads land in `MEDIA_HOST_DIR/_incoming/<Movies|Shows>` and the
    orchestrator moves them into `<Movies|Shows>` once named, so Jellyfin never
