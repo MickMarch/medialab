@@ -51,6 +51,12 @@ services:
       - "127.0.0.1:${QBT_WEBUI_PORT:-8090}:8080"
     networks:
       - internal
+    healthcheck:
+      # The image's own check, with room to connect. Providers that rotate
+      # servers until one answers, or connect over OpenVPN, can take minutes;
+      # failures inside the start period do not count, the first pass ends it.
+      start_period: 5m
+      start_interval: 5s
     restart: unless-stopped
 
   qbittorrent:
