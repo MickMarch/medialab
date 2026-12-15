@@ -45,7 +45,7 @@ from `docker-compose.yml` by `bin/lib.sh`; do not hardcode them anywhere.
 - No magic numbers or strings: named constants, enums, or config
   (`PLR2004` enforces the comparison case).
 - Branches: feature branches off `main`, PR to merge. Branch names describe
-  the work, never a version.
+  the work, never a version. Create them without asking.
 
 ## Engineering standards (every repo)
 
@@ -70,8 +70,18 @@ DRY with judgment: extract on the third real repetition, never across a
 domain boundary just to dedupe. Cross-service shapes and constants go in
 `medialab-contracts`, consumed as a tag-pinned uv git dependency.
 
-## Workflow: issue -> spec -> tests -> code -> release
+## Workflow: question -> issue -> spec -> tests -> code -> release
 
+0. **Question it** before any spec or code for a `kind:feature`. Answer in the
+   issue, in a few lines:
+   - Who needs this, and what happens today without it?
+   - What has been observed or tested, and what is still assumed?
+   - What is the option with no code (a setting, an existing tool, a habit)?
+     Try it first when it is cheap to try.
+   - What would make us remove this later?
+
+   Ask the user about their setup before designing around it. "Do not build
+   it" is a valid outcome: close the issue with the reason.
 1. **Pick** the top card in "Next" on the board. Every piece of work has an
    issue; if it does not, create one first (labels: `area:*`, `size:*`,
    `kind:*`).
@@ -82,7 +92,11 @@ domain boundary just to dedupe. Cross-service shapes and constants go in
 3. **Tests first.** Failing tests that encode the spec, then implement until
    green. Update the service `CHANGELOG.md` under `Unreleased`.
 4. **PR** to the service repo. Reference the issue as
-   `Closes MickMarch/medialab#N`. CI must be green.
+   `Closes MickMarch/medialab#N`. CI must be green. Before asking for
+   approval, a reviewer that did not write the change reads the diff, and its
+   findings and what was done about them go in a PR comment. Use a security
+   review as well when the diff touches auth, secrets, or a URL built from
+   input. Docs-only changes, pin bumps and Dependabot PRs are exempt.
 5. **Release** when wanted: `bin/medialab-release.sh <repo> <major|minor|patch>`.
    It computes the version from the last tag at that moment, dates the
    changelog, tags, pushes, and bumps the root pin. The repo's `release.yml`
@@ -112,7 +126,8 @@ must say why.
 
 ## Environment
 
-Host: Windows 10 gaming PC; avoid CPU/GPU-heavy local services. qBittorrent
-and Jellyfin run on the host, reached from containers over
-`host.docker.internal`. A bound VPN is required for any torrent traffic; the
-downloader enforces it and the check is configurable but never relaxable.
+Host: Windows 11 gaming PC; avoid CPU/GPU-heavy local services. Jellyfin runs
+on the host, reached from containers over `host.docker.internal`. qBittorrent
+runs in a container inside gluetun's network namespace. A bound VPN is
+required for any torrent traffic; the downloader enforces it and the check is
+configurable but never relaxable.
