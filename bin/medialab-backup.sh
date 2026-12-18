@@ -206,11 +206,11 @@ cmd_enable() {
   [ -n "${folder}" ] || die "usage: enable <folder>"
   [ -d "$(to_posix "${folder}")" ] || die "folder ${folder} does not exist; create it first"
   # The repo path is embedded in a bash command inside a PowerShell string.
-  case "${REPO_ROOT}" in
+  case "${REPO_ROOT}${LOG_FILE}" in
     *"'"* | *'$'* | *'`'* | *'"'*) die "repo path ${REPO_ROOT} has a quote, \$ or backtick; move the checkout" ;;
   esac
   printf 'BACKUP_TARGET=%q\nBACKUP_KEEP=%s\n' "${folder}" "${DEFAULT_KEEP}" > "${CONFIG_FILE}"
-  local run_cmd="cd '${REPO_ROOT}' && bin/medialab-backup.sh run > backups/last-run.log 2>&1"
+  local run_cmd="cd '${REPO_ROOT}' && bin/medialab-backup.sh run > '${LOG_FILE}' 2>bin/medialab-backup.sh run > backups/last-run.log 2>&1"1"
   powershell.exe -NoProfile -Command "
 \$ErrorActionPreference = 'Stop'
 \$action = New-ScheduledTaskAction -Execute '${BASH_EXE}' -Argument \"-lc \`\"${run_cmd}\`\"\"
