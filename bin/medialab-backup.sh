@@ -210,7 +210,7 @@ cmd_enable() {
     *"'"* | *'$'* | *'`'* | *'"'*) die "repo path ${REPO_ROOT} has a quote, \$ or backtick; move the checkout" ;;
   esac
   printf 'BACKUP_TARGET=%q\nBACKUP_KEEP=%s\n' "${folder}" "${DEFAULT_KEEP}" > "${CONFIG_FILE}"
-  local run_cmd="cd '${REPO_ROOT}' && bin/medialab-backup.sh run > '${LOG_FILE}' 2>bin/medialab-backup.sh run > backups/last-run.log 2>&1"1"
+  local run_cmd="cd '${REPO_ROOT}' && bin/medialab-backup.sh run > '${LOG_FILE}' 2>&1"
   powershell.exe -NoProfile -Command "
 \$ErrorActionPreference = 'Stop'
 \$action = New-ScheduledTaskAction -Execute '${BASH_EXE}' -Argument \"-lc \`\"${run_cmd}\`\"\"
