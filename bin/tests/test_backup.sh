@@ -79,6 +79,24 @@ check "a corrupt snapshot exits 1" "${EXIT_NO_SNAPSHOT}" "$(FAKE_DOCKER_MODE=cor
 check "a corrupt snapshot is not kept" "0" "$(count "${LOCAL}")"
 check "a corrupt snapshot is not copied" "0" "$(count "${TARGET}")"
 
+fresh missing
+run_backup >/dev/null
+check "the webhook URL never appears in curl's arguments" "0" \
+  "$(grep '^args:' "${FAKE_CURL_LOG}.raw" | grep -c 'notify.invalid')"
+check "the webhook URL reaches curl on stdin" "1" "$(grep -c 'url = "http://notify.invalid/hook"' "${FAKE_CURL_LOG}.raw")"
+
+fresh
+printf 'snap' > "${WORK}/snap.db"
+export FAKE_DOCKER_LOG="${WORK}/docker.log"
+echo y | "${SCRIPT}" restore "${WORK}/snap.db" >/dev/null 2>&1
+check "restore writes through SQLite inside the container" "1" "$(grep -c '^exec fakecid python' "${FAKE_DOCKER_LOG}")"
+check "restore never overwrites the live file with docker cp" "0" "$(grep -c 'cp .*fakecid:.*orchestrator.db' "${FAKE_DOCKER_LOG}")"
+check "restore restarts the orchestrator" "1" "$(grep -c '^restart fakecid' "${FAKE_DOCKER_LOG}")"
+: > "${FAKE_DOCKER_LOG}"
+echo n | "${SCRIPT}" restore "${WORK}/snap.db" >/dev/null 2>&1
+check "a declined restore changes nothing" "0" "$(grep -c 'python\|restart' "${FAKE_DOCKER_LOG}")"
+unset FAKE_DOCKER_LOG
+
 if [[ "${failures}" -eq 0 ]]; then
   echo "medialab-backup.sh: all checks passed"
 else

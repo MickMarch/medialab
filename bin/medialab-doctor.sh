@@ -162,10 +162,10 @@ else
 fi
 
 # 7. Job database backup (bin/medialab-backup.sh): off is fine, on must be fresh.
-BACKUP_STATUS_FILE="${MEDIALAB_BACKUP_DIR:-${REPO_ROOT}/backups}/status.json"
+BACKUP_STATUS_FILE="$(medialab_backup_status_file)"
 BACKUP_MAX_AGE_SECONDS=$((48 * 60 * 60))
 backup_task="$(powershell.exe -NoProfile -Command \
-  "if (Get-ScheduledTask -TaskName 'medialab-job-db-backup' -ErrorAction SilentlyContinue) { 'yes' }" \
+  "if (Get-ScheduledTask -TaskName '${MEDIALAB_BACKUP_TASK}' -ErrorAction SilentlyContinue) { 'yes' }" \
   2>/dev/null | tr -d '\r')"
 if [ "${backup_task}" != "yes" ]; then
   row ok "job db backup" "disabled"
