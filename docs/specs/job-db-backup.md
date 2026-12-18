@@ -1,6 +1,6 @@
 # Spec: Back up the orchestrator job database
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#185
 
 Allowed statuses: Draft, Approved, Shipped, Superseded. No implementation code
