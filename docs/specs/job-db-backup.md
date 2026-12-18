@@ -1,6 +1,6 @@
 # Spec: Back up the orchestrator job database
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#185
 
 Allowed statuses: Draft, Approved, Shipped, Superseded. No implementation code
@@ -99,13 +99,13 @@ choice as it is. The owner's work OneDrive is never suggested.
    is offline there would be no backup at all.
 4. Notify on change of state, not on every failure. A Drive that stays offline
    for a week sends one notice, then one when it recovers.
-5. Fourteen snapshots kept, configurable with `BACKUP_KEEP`. The DB is a few
+5. The task runs daily at 04:00 local (owner's choice).
+6. Fourteen snapshots kept, configurable with `BACKUP_KEEP`. The DB is a few
    MB, so space is not a concern.
 
 ## Open questions
 
-1. Scheduled time: 04:00 local is assumed (the PC is usually on, nothing
-   heavy running). Confirm or pick another.
+None.
 
 ## Test plan
 
