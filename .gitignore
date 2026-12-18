@@ -32,6 +32,9 @@ qbittorrent/
 # checkout never commits it.
 bin/notify-complete.bat
 
+# Job database snapshots, target config and run status from bin/medialab-backup.sh.
+backups/
+
 # IDE
 .vscode/
 .idea/

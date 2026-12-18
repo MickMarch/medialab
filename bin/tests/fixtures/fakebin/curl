@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Records each notice instead of posting it: arguments on one line, stdin after.
+{ echo "args: $*"; cat; } >> "${FAKE_CURL_LOG}.raw"
+echo "notice" >> "${FAKE_CURL_LOG}"

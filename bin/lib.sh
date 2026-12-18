@@ -77,3 +77,9 @@ medialab_version_var() {
 medialab_repos() {
   git -C "${REPO_ROOT}" config --file .gitmodules --get-regexp 'submodule\..*\.path' | awk '{print $2}'
 }
+
+# Job database backup (bin/medialab-backup.sh), shared with the doctor.
+# shellcheck disable=SC2034  # read by medialab-backup.sh and the doctor
+MEDIALAB_BACKUP_TASK="medialab-job-db-backup"
+medialab_backup_dir() { printf '%s' "${MEDIALAB_BACKUP_DIR:-${REPO_ROOT}/backups}"; }
+medialab_backup_status_file() { printf '%s/status.json' "$(medialab_backup_dir)"; }

@@ -161,4 +161,23 @@ else
   fi
 fi
 
+# 7. Job database backup (bin/medialab-backup.sh): off is fine, on must be fresh.
+BACKUP_STATUS_FILE="$(medialab_backup_status_file)"
+BACKUP_MAX_AGE_SECONDS=$((48 * 60 * 60))
+backup_task="$(powershell.exe -NoProfile -Command \
+  "if (Get-ScheduledTask -TaskName '${MEDIALAB_BACKUP_TASK}' -ErrorAction SilentlyContinue) { 'yes' }" \
+  2>/dev/null | tr -d '\r')"
+if [ "${backup_task}" != "yes" ]; then
+  row ok "job db backup" "disabled"
+else
+  last_success="$(sed -n 's/.*"last_success": *"\([^"]*\)".*/\1/p' "${BACKUP_STATUS_FILE}" 2>/dev/null)"
+  last_error="$(sed -n 's/.*"last_error": *"\([^"]*\)".*/\1/p' "${BACKUP_STATUS_FILE}" 2>/dev/null)"
+  success_epoch="$(date -d "${last_success:-1970-01-01}" +%s 2>/dev/null || echo 0)"
+  if [ $(( $(date +%s) - success_epoch )) -lt "${BACKUP_MAX_AGE_SECONDS}" ]; then
+    row ok "job db backup" "last copy ${last_success}"
+  else
+    row FAIL "job db backup" "no copy in 48h: ${last_error:-never ran} (bin/medialab-backup.sh status)"
+  fi
+fi
+
 exit "${status}"

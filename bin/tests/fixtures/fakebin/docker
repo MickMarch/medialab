@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Stand-in for docker in bin/tests/test_backup.sh. FAKE_DOCKER_MODE picks the
+# behaviour: ok (default), down (no orchestrator), corrupt (integrity fails).
+mode="${FAKE_DOCKER_MODE:-ok}"
+[ -n "${FAKE_DOCKER_LOG:-}" ] && echo "$*" >> "${FAKE_DOCKER_LOG}"
+case "$1" in
+  ps) [ "${mode}" = "down" ] || echo "fakecid" ;;
+  exec)
+    case "$3" in
+      python) [ "${mode}" = "corrupt" ] && echo "database disk image is malformed" || echo "ok" ;;
+      *) : ;;
+    esac ;;
+  cp) case "$3" in fakecid:*) : ;; *) printf "SQLite format 3" > "$3" ;; esac ;;
+  *) : ;;
+esac
