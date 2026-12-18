@@ -175,6 +175,33 @@ public exposure. Never forward 8081 on the router.
 The gateway (8000) is published on loopback only; it is never reachable from
 another device. Only the web UI and Jellyfin are.
 
+## 8. Job database backup (optional)
+
+A daily copy of the orchestrator's job database (jobs, follows, watchlist) to a
+folder you choose, usually one Google Drive or another sync client uploads.
+Design: [specs/job-db-backup.md](specs/job-db-backup.md).
+
+```bash
+bin/medialab-backup.sh enable "G:\My Drive\medialab-backups"   # folder must exist
+bin/medialab-backup.sh status
+bin/medialab-backup.sh disable                                  # keeps every copy
+```
+
+`enable` registers the `medialab-job-db-backup` task (daily at 04:00, or at
+the next logon when the PC was off) and runs once. Snapshots are kept in
+`backups/` in the repo and copied to the folder; the newest 14 are kept in
+each. When the folder is unreachable (Drive not running) the local copy is
+kept and the next good run copies the backlog. The doctor shows a `job db
+backup` row, and a change of state posts to `DISCORD_NOTIFY_WEBHOOK_URL` when
+it is set.
+
+Docker cannot mount Google Drive's virtual drive (a container sees a private
+empty folder instead), so the copy always runs on the host.
+
+Restore: `bin/medialab-backup.sh restore <snapshot.db>` asks first, keeps the
+current database as `orchestrator.db.before-restore`, stops the orchestrator,
+copies the snapshot in and starts it again.
+
 ## Known host quirks
 
 - **Devices lose Jellyfin while the doctor is all green.** Phones and TVs reach

@@ -195,6 +195,7 @@ version as the `APP_VERSION` build arg, which each Dockerfile bakes in as the
 | `bin/medialab-release.sh <repo> <major\|minor\|patch>` | cut a release: date the changelog, tag, push, bump the root pin |
 | `bin/medialab-drift.sh` | fail if shared tooling config differs between repos |
 | `bin/medialab-doctor.sh` | is the stack up: engine, containers, qBittorrent WebUI, Jellyfin, gateway health with the VPN bound, bot login |
+| `bin/medialab-backup.sh` | optional daily job database backup to a synced folder: `enable`, `disable`, `run`, `status`, `restore` ([host setup](docs/host-setup.md#8-job-database-backup-optional)) |
 | `bin/medialab-qbt-provision.sh` | seed the qBittorrent API key, bind to the tunnel, install the hook and search plugins; idempotent |
 | `bin/medialab-setup.sh` | run the install and update CLI ([spec](docs/specs/setup-and-update-cli.md)); `setup` and `update` land with their issues |
 

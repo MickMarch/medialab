@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Records each notice instead of posting it.
+echo "notice" >> "${FAKE_CURL_LOG}"

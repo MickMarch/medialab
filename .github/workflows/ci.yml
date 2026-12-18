@@ -26,3 +26,6 @@ jobs:
 
       - name: bin/lib.sh tests
         run: bin/tests/test_lib.sh
+
+      - name: bin/medialab-backup.sh tests
+        run: bin/tests/test_backup.sh
