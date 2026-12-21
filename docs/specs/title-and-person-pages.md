@@ -1,6 +1,6 @@
 # Spec: Title and person pages
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#191
 
 Allowed statuses: Draft, Approved, Shipped, Superseded. No implementation code
