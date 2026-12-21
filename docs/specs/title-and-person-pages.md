@@ -26,13 +26,14 @@ Goal:
 - A horizontal cast row on every opened card.
 - A person page: photo, biography and their movies and shows, paged at 10, 20
   or 50, each one openable and downloadable.
-- One TMDB call per title and one per person, cached, whatever the page size or
-  sort.
+- A Titles | People toggle beside the search bar; People finds people by name
+  and opens their page.
+- One TMDB call per title, per person and per people search, cached, whatever
+  the page size or sort.
 
 Non-goals:
 - The Discord bot: these are multi-step browsing flows, which are web-only
   (root `CLAUDE.md`, UI scope).
-- Searching for people by name.
 - Episode-level credits.
 - Storing images on our side; the browser caches TMDB's CDN images.
 - A library view of owned titles (#187).
@@ -46,6 +47,7 @@ Non-goals:
 | Movie page and the card's cast row | `GET /movie/{id}?append_to_response=credits,release_dates` | 1 |
 | Show page and the card's cast row | `GET /tv/{id}?append_to_response=aggregate_credits,content_ratings` | 1 |
 | Person page, every page size, filter and sort | `GET /person/{id}?append_to_response=combined_credits` | 1 |
+| People search, one page of 20 | `GET /search/person?query=...&page=N` | 1 |
 
 Both responses are trimmed to the contract models below and cached in the
 existing `diskcache` under a new namespace. The key is the id plus
@@ -64,6 +66,7 @@ New downloader endpoints, under the existing `/search/tmdb` router:
 |---|---|
 | `GET /search/tmdb/{media_type}/{tmdb_id}/full` | `TitleDetail` |
 | `GET /search/tmdb/person/{person_id}` | `PersonDetail`, every credit, unpaged |
+| `GET /search/tmdb/people?query=&page=1` | `PeopleSearchResponse` |
 
 A 404 from TMDB becomes `404 NOT_FOUND`. TMDB down becomes the existing
 `503 TMDB_UNAVAILABLE`.
@@ -93,6 +96,10 @@ A 404 from TMDB becomes `404 NOT_FOUND`. TMDB down becomes the existing
   `deathday`, `place_of_birth`, `known_for`, `credits`.
 - `PersonCreditsPage`: `PersonDetail` without the full list, plus `credits`
   (one page), `total`, `page`, `page_size`, `sort`, `kind`.
+- `PersonHit`: `person_id`, `name`, `profile_path`, `known_for_department`,
+  `known_for` (up to 3 titles).
+- `PeopleSearchResponse`: `results` (`PersonHit`), `page`, `total_pages`,
+  `total_results`.
 - `ProfileSize`, beside the existing `PosterSize`.
 
 Building a person's credits:
@@ -123,6 +130,8 @@ Key crew, in this order, each listed once per person:
 - The library lookup is one Jellyfin call per media type, as discover already
   does, and is best effort.
 
+| `GET /search/people?query=&page=1` | Downloader `.../people`, passed through |
+
 These are stateless proxies like `/search/*`, so no job is created.
 
 ### Web (medialab-web)
@@ -137,6 +146,15 @@ the watchlist):
     muted font.
   - Each entry links to the person page.
 - If the title call fails, the row is left out and the card still works.
+
+**Search bar**: a two-way toggle, Titles | People, beside the input, kept in
+the query string (`?mode=people`).
+- Titles: today's search, unchanged.
+- People: a grid of person tiles (round photo, name, department, up to 3
+  best-known titles), 20 per page with Previous and Next, as TMDB returns
+  them. A tile opens the person page.
+- The toggle is remembered for the session, so the next search uses the same
+  mode.
 
 **Title page** `/titles/{media_type}/{tmdb_id}`:
 - A backdrop banner, the poster, the title and year, the tagline, and a facts
@@ -183,7 +201,12 @@ the watchlist):
    card: a second download flow to maintain.
 6. 7-day cache. Filmographies and credits change rarely, and a new release
    shows up within a week. Configurable.
-7. Web only. The bot keeps search, pick and download (UI scope).
+7. People search uses `/search/person`, not the `/search/multi` call the
+   title search already makes. Multi returns people mixed with titles (7 of
+   20 for "dune"), so a name search would be thin. Tested 2026-12-21.
+8. TMDB's page size of 20 is kept for people search. Rejected re-paging to
+   10, 20 or 50: it would cost extra calls.
+9. Web only. The bot keeps search, pick and download (UI scope).
 
 ## Open questions
 
@@ -203,6 +226,8 @@ fixtures trimmed from the 2026-12-21 responses):
 - Person credits merge cast and crew on the same title, and drop talk and news.
 - The second call for the same id is served from cache (the client is called
   once). The cache key includes the language.
+- People search maps hits with up to 3 known-for titles and is cached per
+  query, page and language.
 - TMDB 404 becomes 404; TMDB down becomes 503 `TMDB_UNAVAILABLE`.
 
 medialab-orchestrator (downloader and Jellyfin clients mocked):
@@ -222,6 +247,9 @@ medialab-web (gateway client mocked):
 - The page size, sort and kind links carry the query string.
 - Previous is hidden on page 1 and Next on the last page.
 - The grid partial swaps without a full page.
+- The search toggle renders both modes; People mode calls the people search
+  and renders person tiles linking to `/people/{id}`; the mode survives the
+  next search.
 
 ## Rollout
 
