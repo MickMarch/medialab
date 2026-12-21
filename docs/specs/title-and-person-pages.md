@@ -1,6 +1,6 @@
 # Spec: Title and person pages
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#191
 
 Allowed statuses: Draft, Approved, Shipped, Superseded. No implementation code
@@ -127,7 +127,9 @@ Key crew, in this order, each listed once per person:
 | `GET /people/{person_id}?page=1&page_size=10&sort=popular&kind=all` | Downloader `person/{id}`, then the `in_library` badge, filter, sort and slice into a `PersonCreditsPage` |
 
 - `page_size` must be one of 10, 20 or 50 (a contracts constant), otherwise 422.
-- `sort` is `popular` (TMDB popularity, descending) or `newest` (year,
+- `sort` is `popular` (TMDB popularity, descending, with guest TV
+  appearances last: acting only, at most 2 episodes; added in
+  MickMarch/medialab#195) or `newest` (year,
   descending, undated first).
 - `kind` is `all`, `movie` or `show`.
 - The library lookup is one Jellyfin call per media type, as discover already
