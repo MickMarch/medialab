@@ -52,7 +52,7 @@ Non-goals:
 Both responses are trimmed to the contract models below and cached in the
 existing `diskcache` under a new namespace. The key is the id plus
 `TARGET_LANGUAGE`. The lifetime is `PEOPLE_CACHE_SECONDS` (default 604800,
-7 days, a runtime setting like `DISCOVER_CACHE_SECONDS`).
+7 days, one hour to 30 days, a runtime setting like `DISCOVER_CACHE_SECONDS`).
 
 Opening a card and then its page costs one call, since the page reuses the
 card's cached title. A person seen on ten titles costs one call when their page
@@ -68,7 +68,7 @@ New downloader endpoints, under the existing `/search/tmdb` router:
 | `GET /search/tmdb/person/{person_id}` | `PersonDetail`, every credit, unpaged |
 | `GET /search/tmdb/people?query=&page=1` | `PeopleSearchResponse` |
 
-A 404 from TMDB becomes `404 NOT_FOUND`. TMDB down becomes the existing
+A 404 from TMDB becomes `404 TMDB_NOT_FOUND`. TMDB down becomes the existing
 `503 TMDB_UNAVAILABLE`.
 
 ### Contracts (medialab-contracts)
@@ -92,21 +92,24 @@ A 404 from TMDB becomes `404 NOT_FOUND`. TMDB down becomes the existing
     `overview`, `vote_average`, `popularity`.
   - The person's part: `roles` (characters and jobs on that title, joined).
   - `in_library`, filled by the orchestrator.
-- `PersonDetail`: `person_id`, `name`, `profile_path`, `biography`, `birthday`,
-  `deathday`, `place_of_birth`, `known_for`, `credits`.
-- `PersonCreditsPage`: `PersonDetail` without the full list, plus `credits`
-  (one page), `total`, `page`, `page_size`, `sort`, `kind`.
+- `PersonSummary`: `person_id`, `name`, `profile_path`, `biography`,
+  `birthday`, `deathday`, `place_of_birth`, `known_for_department`.
+- `PersonDetail`: `PersonSummary` plus every `credits`.
+- `PersonCreditsPage`: `PersonSummary` plus `credits` (one page), `total`,
+  `page`, `page_size`, `sort`, `kind`.
 - `PersonHit`: `person_id`, `name`, `profile_path`, `known_for_department`,
   `known_for` (up to 3 titles).
 - `PeopleSearchResponse`: `results` (`PersonHit`), `page`, `total_pages`,
   `total_results`.
-- `ProfileSize`, beside the existing `PosterSize`.
+- `ImageSize` (profile, large profile, backdrop) and `image_url`, beside the
+  existing `PosterSize`.
 
 Building a person's credits:
 - Cast and crew entries for the same title merge into one credit. "Tom Hanks:
   Woody; Producer" is one row, not two.
 - Talk-show and news appearances are dropped: TMDB TV genres 10767 (Talk) and
-  10763 (News).
+  10763 (News). This also drops crew work on such a show (a host who
+  produces their own talk show loses that credit), which is accepted.
 - Entries with no title or no poster stay. Unreleased work is listed with no
   year.
 
@@ -216,7 +219,7 @@ None. Owner's choices are recorded in the issue.
 
 medialab-contracts:
 - Models round-trip.
-- `PAGE_SIZES` is `(10, 20, 50)`.
+- `PEOPLE_PAGE_SIZES` is `(10, 20, 50)`.
 
 torrent-downloader (TMDB mocked at the service boundary with recorded
 fixtures trimmed from the 2026-12-21 responses):
