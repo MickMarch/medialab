@@ -1,6 +1,6 @@
 # Spec: names that follow Jellyfin's documentation
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#216
 
 Builds on [jellyfin-naming](jellyfin-naming.md), which places new downloads.
@@ -40,12 +40,15 @@ Director's Cut, which release names do not carry reliably.
 ### Names
 
 ```
-Movies/Dune (2021)/Dune (2021) - 2160p.mkv
-Movies/Dune (2021)/Dune (2021) - 2160p.en.srt
-Movies/Dune (2021)/Dune (2021) - 1080p.mkv
-Shows/Silo (2023)/Season 01/Silo S01E01 - 1080p.mkv
+Movies/Dune (2021) [tmdbid-438631]/Dune (2021) [tmdbid-438631] - 2160p.mkv
+Movies/Dune (2021) [tmdbid-438631]/Dune (2021) [tmdbid-438631] - 2160p.en.srt
+Movies/Dune (2021) [tmdbid-438631]/Dune (2021) [tmdbid-438631] - 1080p.mkv
+Shows/Silo (2023) [tmdbid-125988]/Season 01/Silo S01E01 - 1080p.mkv
 ```
 
+- A movie carries its TMDB id in the folder and the file name, a show in the
+  folder. The job has the id from the search, so nothing is looked up again. No
+  id: none is written.
 - Every new file gets its quality as the label. Unknown quality: no label.
 - The quality comes from the release name; an existing file's from Jellyfin,
   which has measured it.
@@ -55,7 +58,8 @@ Shows/Silo (2023)/Season 01/Silo S01E01 - 1080p.mkv
 - Parts of a movie become `- 1080p-cd1`, `- 1080p-cd2`.
 - Audio tracks, `.ssa` and `.sup` files travel with their video, as subtitles do.
 - A name without a label is also as documented, so the 45 movies and 18 shows
-  that already follow the docs are left alone.
+  that already follow the docs are left alone. A new file in such a folder starts
+  with that folder's name, without an id.
 
 ### Downloading what is already there
 
@@ -87,6 +91,8 @@ README mention it for people who bring a library; nothing starts by itself.
    watched marks. If it does not within a few minutes, the run stops and says so.
 4. **Undo.** Every move is written down before it is made. The last run can be
    undone, and an interrupted one continued.
+
+Titles with a documented name that lacks the id are listed too, not ticked.
 
 A title is left alone when:
 
@@ -129,11 +135,13 @@ The bot is not changed: it keeps both when a copy is there and says so.
 7. Copies are not made first. The record of moves is the way back; a copy of
    a whole library would not fit.
 
+8. Names carry the TMDB id (user), because it is more reliable. Jellyfin does
+   not show it: its screens use the title from TMDB, and the version list shows
+   only the label. Rejected: names without it, which read better in a folder.
+
 ## Open questions
 
-1. Should folders carry the TMDB id, `Dune (2021) [tmdbid-438631]`? The docs call
-   it optional and say it makes matching more reliable. Proposed: no, for
-   readable names; the check after each rename catches a changed match.
+None.
 
 ## Test plan
 
