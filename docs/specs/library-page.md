@@ -59,6 +59,10 @@ Works on what is on disk, not on job records.
 5. An episode of a show on Auto-download is marked ignored, so it is not
    fetched again. Deleting a whole show asks whether to stop Auto-download too.
 
+A movie or an episode can be there in several versions, which Jellyfin shows
+as one title. Each is listed with its quality and size and can be deleted
+alone; an episode with a version left does not count as deleted.
+
 ### Replacing
 
 Opens the usual torrent list. The old files stay until the new ones are in the
