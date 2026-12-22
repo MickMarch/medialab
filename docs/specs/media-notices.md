@@ -76,7 +76,10 @@ Delivery is tracked per person and per notice.
   waited longer than `notice_overdue_minutes`, or when messages are on but the
   bot has not asked for notices in that time. The doctor checks the same. A
   broken Discord cannot report itself, so the warning has to be elsewhere.
-- Sent messages are kept 30 days. Waiting and failed ones are never cleaned up.
+- Sent messages are kept 30 days. Waiting and failed ones are never cleaned up;
+  they go only when the person turns messages off, or when Stop is used on the
+  web page for someone who blocks the bot.
+- At `off`, waiting messages are held and go out when messages are on again.
 
 | Endpoint | Does |
 |---|---|
