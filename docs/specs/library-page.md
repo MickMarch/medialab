@@ -1,6 +1,6 @@
 # Spec: Library page
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#187
 
 ## Problem

@@ -1,6 +1,6 @@
 # Spec: Discord message when new media is ready
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#206
 
 ## Problem
