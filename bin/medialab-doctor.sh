@@ -139,6 +139,21 @@ else
   row ok "jobs need attention" "none"
 fi
 
+# Media-ready Discord messages. A broken Discord cannot report itself, so a
+# refused or overdue message and a bot that stopped collecting show up here.
+notice_warnings="$(printf '%s' "${health}" | python -c '
+import json, sys
+try:
+    print(", ".join(json.load(sys.stdin).get("notice_warnings", [])))
+except Exception:
+    print("")
+' 2>/dev/null)"
+if [ -n "${notice_warnings}" ]; then
+  row WARN "discord messages" "${notice_warnings}; see Discord messages in the web UI settings"
+else
+  row ok "discord messages" "no problems"
+fi
+
 # 5. Web UI answering
 body="$(http_body "${WEB_URL}/health")"
 if printf '%s' "${body}" | grep -q '"online"'; then
