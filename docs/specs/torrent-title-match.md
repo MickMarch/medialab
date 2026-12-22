@@ -1,6 +1,6 @@
 # Spec: Torrent results that match the picked title first
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#197
 
 ## Problem

@@ -1,6 +1,6 @@
 # Spec: Phone-first title and person pages, and themes
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#199
 
 ## Problem
