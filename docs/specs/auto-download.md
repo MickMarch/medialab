@@ -1,6 +1,6 @@
 # Spec: Auto-download, one list for shows and movies
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#205
 
 ## Problem

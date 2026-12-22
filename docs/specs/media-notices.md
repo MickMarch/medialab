@@ -1,6 +1,6 @@
 # Spec: Discord message when new media is ready
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#206
 
 ## Problem
@@ -43,20 +43,47 @@ id, and nobody is messaged without asking.
 
 ### How it gets there
 
-1. When a job reaches `DONE` the orchestrator stores a notice. Manual and
-   automatic downloads both count.
+1. When a job reaches `DONE` the orchestrator stores a notice in its database,
+   in the same step, so a crash cannot leave a finished job with no notice.
+   Manual and automatic downloads both count.
 2. The bot asks the gateway for waiting notices every
    `NOTICE_POLL_SECONDS`, sends them, then confirms them.
 3. Notices that arrive close together go out as one message, so a season
    fetched episode by episode is one message with a list, not ten. At
    `discreet` it is always a single line.
-4. With the bot off, notices wait. Older than a day, they are dropped, so
-   nobody gets a flood after a holiday.
+4. With the bot, Discord or the network down, notices wait. Nothing is ever
+   dropped: after a long gap they arrive as one catch-up message.
+
+### No silent failures
+
+Delivery is tracked per person and per notice.
+
+| State | Meaning |
+|---|---|
+| `waiting` | not yet confirmed by Discord, retried on every poll |
+| `sent` | Discord accepted it; the time and Discord's message id are stored |
+| `failed` | Discord refused it for good (private messages blocked, account gone), with the reason |
+
+- The bot confirms only after Discord accepts a message. If it stops between
+  the two, the message goes out again: a rare duplicate instead of a loss.
+  Each send carries a fixed nonce, so Discord drops a quick repeat.
+- A dropped connection, rate limit or Discord outage is never `failed`; it
+  stays `waiting`, with the last error and the number of attempts.
+- The web settings page has a **Messages** section: the last messages with
+  their state, time and reason, a Send again button on failed ones, and
+  Send test message.
+- The web app shows its warning banner when a message has failed, when one has
+  waited longer than `notice_overdue_minutes`, or when messages are on but the
+  bot has not asked for notices in that time. The doctor checks the same. A
+  broken Discord cannot report itself, so the warning has to be elsewhere.
+- Sent messages are kept 30 days. Waiting and failed ones are never cleaned up.
 
 | Endpoint | Does |
 |---|---|
-| `GET /notices` | waiting notices, already worded for the current detail level |
-| `POST /notices/ack` | confirms the ones that were sent |
+| `GET /notices/pending` | waiting messages per person, already worded; also marks the bot as seen |
+| `POST /notices/results` | sent, failed or try again, for each message |
+| `GET /notices` | the history for the web page |
+| `POST /notices/{id}/retry`, `POST /notices/test` | Send again, Send test message |
 | `PUT`, `DELETE /notices/recipients/{discord_user_id}` | on, off |
 
 The gateway words the message, so at `discreet` the title never reaches
@@ -75,6 +102,8 @@ message replaces it.
    token, which would put that secret in a second service.
 3. `discreet` is the default. A message shows on a lock screen.
 4. Ready to watch, not download started.
+5. Every message is tracked until Discord accepts it (user). Rejected: dropping
+   old ones, which is a silent loss. A rare duplicate is the accepted cost.
 
 ## Open questions
 
@@ -83,13 +112,17 @@ None.
 ## Test plan
 
 - medialab-orchestrator: one notice per finished job; wording at every level;
-  `discreet` never contains a title; grouping; expiry; ack is idempotent.
+  `discreet` never contains a title; grouping; a
+  repeated result changes nothing; a crash between send and confirm sends
+  again; waiting ones outlive any cleanup; overdue and silent-bot warnings.
 - medialab-bot: on and off; send then confirm; a person who blocks private
-  messages does not stop the others; the gateway being down is quiet.
-- medialab-web: the setting is listed and saves.
+  messages is marked failed and does not stop the others; a disconnect or rate
+  limit stays waiting; the gateway being down is retried.
+- medialab-web: the setting saves; the Messages section shows each state; Send
+  again and Send test; the banner.
 
 ## Rollout
 
-contracts, orchestrator, bot. Web needs no change. Then the user runs
+contracts, orchestrator, then bot and web. Then the user runs
 `/notifications on` once. The `(Cam)` wording depends on `auto-download`; the
 rest does not, so this can ship first. Remove it if the messages get muted.
