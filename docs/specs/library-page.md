@@ -46,8 +46,10 @@ deleted. Replace is not offered, since there is nothing to search by.
 
 Works on what is on disk, not on job records.
 
-1. The gateway resolves each item's path from Jellyfin to its own media mount
-   and refuses anything outside the library folders or the folder itself.
+1. The gateway resolves each item's path from Jellyfin to its own media mount,
+   using `MEDIA_HOST_DIR` as the host's name for it. It refuses anything
+   outside the library folders, the folder itself, a link, and a file another
+   title uses.
 2. The user sees the exact files, the size, and the torrent if one is still
    there, then confirms. Deleting is permanent, and the dialog says so.
 3. A movie in its own folder goes with the folder. A movie that is a single

@@ -128,6 +128,10 @@ services:
     image: medialab/medialab-orchestrator:${MEDIALAB_ORCHESTRATOR_VERSION:-dev}
     env_file:
       - ./medialab-orchestrator/.env
+    environment:
+      # How the host, and so Jellyfin, names the /media mount below. Deleting
+      # from the Library page matches Jellyfin's paths against it.
+      MEDIA_HOST_DIR: ${MEDIA_HOST_DIR}
     ports:
       # Loopback only: the bot and the web UI reach the gateway over the compose
       # network, the completion hook from inside gluetun's namespace. Nothing
