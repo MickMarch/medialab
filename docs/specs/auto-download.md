@@ -35,7 +35,8 @@ downloads ([media-notices.md](media-notices.md)).
 | Watchlist tabs Saved, Following | One list with a Movies / Shows / All toggle |
 
 The page stays "Watchlist". Turning a title on opens the picker in place, as
-Follow does now.
+Follow does now. "Paused" shows on the Watchlist page; the other pages say
+"Auto" for every title on the list.
 
 ### Movie options
 
@@ -54,13 +55,15 @@ Follow does now.
 
 - A movie with no home date on TMDB counts as out at home a fixed time after
   its cinema release (`movie_home_fallback_days`), so an old film with thin
-  data is not stuck forever.
+  data is not stuck forever. So does a film long past its cinema release whose
+  only home date is a reissue to come.
 - Before the home date only releases labelled cam, telesync, telecine or
   screener are accepted. A "WEB-DL" that appears before one can exist is a fake.
 - Once out at home, pre-release captures are refused, as they are today.
 - A pick must match the title and year with the matcher from
   [torrent-title-match.md](torrent-title-match.md). Nobody looks at an
-  automatic pick, so a doubtful match is not taken.
+  automatic pick, so a doubtful match is not taken. The year is read from TMDB
+  at each search; without one nothing is picked.
 - Each movie is searched at most once per `movie_check_interval_hours`.
 
 ### Life of a movie on the list
@@ -74,7 +77,9 @@ paused: skipped by the poll at any point
 
 - A cam is deleted only after the home release is in the library. Redo
   deletes first, so this is a new "replace when done" step built on the same
-  deletion plan. If the new download fails, the cam stays.
+  deletion plan. If the new download fails, the cam stays. What goes is noted
+  with its size and date, so a file that takes the name later is not deleted,
+  and only the video and its subtitles go when the folder holds anything else.
 - Every submission is recorded, so a deleted or failed job is not fetched
   again until Retry. Pressing Download by hand on a listed movie counts as its
   download.
@@ -102,17 +107,20 @@ With nothing at any resolution it says so and offers Choose. This holds
 whatever `pick_resolution_fallback` says: that setting is for automatic picks,
 where nobody is there to ask.
 
+A release that another job already has is refused with the reason, instead of
+being downloaded a second time.
+
 ### Services
 
 | Service | Owns |
 |---|---|
 | medialab-contracts | `MovieQuality`, movie options and state on `WatchlistItem`, `release_quality` on the pick |
-| torrent-downloader | `GET /discover/movie/{id}/availability` (cinema date, home date); `quality`, `tmdb_id` and title match on the pick endpoint |
+| torrent-downloader | `GET /discover/movie/{id}/availability` (cinema date, home date); `quality`, `title` and `year` on the pick endpoint, which must match the release name |
 | medialab-orchestrator | movie rows, the movie part of the poll, replace when done, migration |
 | medialab-web | the picker, the single list, badges |
 | medialab-bot | one tap Auto-download with the defaults, and stop |
 
-Movies run in the existing follow poll with its interval, seeder floor and the
+Movies run in the existing follow poll with its seeder floor and the
 same VPN check as every download.
 
 ### Existing entries
