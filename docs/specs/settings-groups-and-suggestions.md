@@ -46,9 +46,19 @@ First choice: **Titles** or **People**. Under Titles a second one: **All**,
 
 ### Colours
 
-The chosen tab is filled with the colour of the theme (`--fill`), in Settings and
-Search alike. The row below uses the same colour, lighter: a tint with a coloured
-border and text, so the two rows read as a choice and its part.
+What is chosen gets a colour of its own, `--selected`, from the palette of the theme
+and different from the colour of buttons and links. Both rows of Search, the groups
+in Settings and the other choices of this style use it, with bold text.
+
+| Theme | Colour | Light | Dark |
+|---|---|---|---|
+| Slate | purple | `#8e4ec6` | `#d19dff` |
+| Catppuccin | teal | `#179299` | `#94e2d5` |
+| Rose Pine | iris | `#907aa9` | `#c4a7e7` |
+| Gruvbox | blue | `#076678` | `#83a598` |
+| Flexoki | purple | `#5e409d` | `#8b7ec8` |
+
+Text on it reaches 4.5:1 and the tab stands out from the page by 3:1, both tested.
 
 ### Suggestions
 
