@@ -42,12 +42,14 @@ low-quality titles; anything outside the media folder and qBittorrent; undo.
 | A folder whose only video is named `sample` | | No |
 | Text or link file from a torrent site | `.txt`, `.url`, `.htm`, `.html` in a title folder, not named after one of its videos, under 20 kB and not in a subtitle folder | Yes |
 | Sample video | Named `sample`, or ending in it, and under a tenth of the size of the title's largest video | Yes |
+| The same, but with an episode number in its name | Could be an episode | No |
 | Program in a title or staging folder | `.exe`, `.scr`, `.bat`, `.cmd`, `.msi`, `.lnk` | Yes |
-| Staging, already in the library | Every video in it has a file of the same size in the library folder of the same title | Yes |
+| Staging, already in the library | Every video in it has a file of the same size in the library folder of the title it is named after, or was placed in | Yes |
 | Staging, anything else with a video | "The library has no copy of this" | No |
 | Staging, no video | Only files of no use without one | Yes |
 | Staging, holds files medialab does not know | An archive, for example | No |
 | Torrent whose job is finished or deleted | qBittorrent still lists it | Yes |
+| The same, never finished, of a dismissed job | Its partial files would lose their torrent | No |
 | Torrent medialab never had a job for | "Not added by medialab" | No |
 
 Removing a torrent leaves its files, which are then judged on their own.
@@ -89,8 +91,9 @@ Jellyfin is told about each library folder that changed.
 ### Deleting a download
 
 Deleting a job also removes the files that carry its videos' names, with the
-rule the Library page uses, and the pictures and metadata of a folder that has
-no video left. The confirmation lists them.
+rule the Library page uses. The folder goes with them once it holds nothing but
+pictures, metadata and text; an archive or music in it keeps it. Videos go
+first, so one that is playing keeps everything that belongs to it. The confirmation lists them.
 
 ## Decisions
 

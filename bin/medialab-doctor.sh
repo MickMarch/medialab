@@ -171,7 +171,7 @@ PY
 )"
 case "${leftovers}" in
   0) row ok "leftovers" "none" ;;
-  "") row ok "leftovers" "not checked" ;;
+  "") row WARN "leftovers" "could not be checked" ;;
   *) row ok "leftovers" "${leftovers} found; see Library, Clean up in the web UI" ;;
 esac
 
