@@ -42,7 +42,13 @@ with its own address (`/settings?group=discord`).
 ### Search
 
 First choice: **Titles** or **People**. Under Titles a second one: **All**,
-**Movies**, **Shows**. The last choice is remembered, as today.
+**Movies**, **Shows**, on its own row below. The last choice is remembered, as today.
+
+### Colours
+
+The chosen tab is filled with the colour of the theme (`--fill`), in Settings and
+Search alike. The row below uses the same colour, lighter: a tint with a coloured
+border and text, so the two rows read as a choice and its part.
 
 ### Suggestions
 
