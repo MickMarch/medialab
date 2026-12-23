@@ -44,7 +44,7 @@ matter: `donwload dune pls` works.
 | Episodes | `episodes of the bear`, `what am I missing from the bear` |
 | Jobs | `what's downloading`, `is dune done`, `what failed`, `retry dune`, `dismiss dune`, `redo dune` |
 | Library | `do I have dune`, `what movies do I have`, `delete dune`, `delete the bear season 1` |
-| Other | `how much space is left`, `stop seeding`, `messages on`, `menu`, `help`, `cancel` |
+| Other | `how much space is left`, `stop seeding`, `messages on`, `link`, `menu`, `help`, `cancel` |
 | Talk | `thanks`, `sorry`, `how are you`, `tell me a joke`, `who are you`, `good night` |
 
 `help` shows this list, shortened, with the menu.
@@ -104,11 +104,15 @@ buttons from a title or from the menu:
   **Auto-download** button on every title, also one found by searching. It asks what
   the web asks: for a movie, home release only or a cam until then; for a show, new
   episodes only, from a season and episode, or from the beginning; and the
-  resolution. Then the options of one already on the list, pause, resume, check now, retry an episode, and
-  the question about a season that has no pack.
+  resolution. Then the options of one already on the list, pause, resume, check
+  now, retry an episode, and the question about a season that has no pack.
 - **Jobs:** redo a finished one.
 - **Library:** a list, and deleting a movie, a season or a file. It replaces
   Delete's list of jobs, which misses files medialab did not download.
+- **Website:** the address of the web UI at home, for someone who asks. No
+  container can see the address of the host, so it is a setting of the gateway,
+  `web_address`, written down once in the web UI. While it is empty, the bot says
+  where it goes.
 
 A preferred resolution in the phrase (`in 4k`) opens Choose at that resolution,
 because Download always uses the resolution from Settings.
@@ -157,7 +161,7 @@ phrases are any good; the wording itself has to come from the people using it.
 | Service | Owns |
 |---|---|
 | medialab-contracts | `mood` and `mood_at` on `BotPerson`; the request that sets the mood |
-| medialab-orchestrator | Keeps the mood with the person: `PUT /bot/people/{id}/mood` |
+| medialab-orchestrator | The setting `web_address`. Keeps the mood with the person: `PUT /bot/people/{id}/mood` |
 | medialab-bot | Phrases, the 30 minutes of memory, the lines, the mood rules, the new jobs |
 
 The bot has no storage of its own, so the mood lives with the person at the
@@ -209,6 +213,7 @@ None.
 
 Two steps, each useful by itself:
 
-1. **Phrases and the missing jobs.** medialab-bot only.
+1. **Phrases and the missing jobs.** medialab-orchestrator for `web_address`, then
+   medialab-bot, which works without it.
 2. **Mood.** contracts, orchestrator, then medialab-bot. One added column; nothing
    existing changes.

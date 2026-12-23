@@ -169,6 +169,9 @@ that exists for 8096):
 netsh advfirewall firewall add rule name="medialab-web LAN" dir=in action=allow protocol=TCP localport=8081 profile=private
 ```
 
+Put the home LAN address in Settings as `web_address`, and the Discord bot gives
+it to approved people who write `link`.
+
 Meshnet is the intended remote path; it needs no port forwarding and no
 public exposure. Never forward 8081 on the router.
 
