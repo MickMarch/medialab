@@ -1,6 +1,6 @@
 # Spec: settings in groups, and suggestions while typing
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#237
 
 ## Problem
