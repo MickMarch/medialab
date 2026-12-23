@@ -1,6 +1,6 @@
 # Spec: Chat with the Discord bot, and its mood
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#210
 
 ## Problem
