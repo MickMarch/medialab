@@ -22,9 +22,10 @@ the source of the Jellyfin version installed here:
 - Versions of a movie are grouped only when every file in the folder starts with
   the folder's name. One odd name and none are grouped.
 - Labels sort by quality only when they look like `1080p`; `4K` does not.
-- Watched marks and progress are stored under the title's IMDb and TMDB ids, so
-  they should survive a rename while the title is still recognised. Not yet
-  tried on a real title.
+- Watched marks and progress of episodes are stored under the show's ids. Those
+  of most movies are stored under Jellyfin's own item id, which comes from the
+  path: of 48 movies with a position here, 40 were. A rename can lose them, so
+  they are saved first and put back after.
 
 ## Goal and non-goals
 
@@ -85,23 +86,29 @@ README mention it for people who bring a library; nothing starts by itself.
 
 1. **Preview.** Each title that would change, old name above new, with a
    checkbox. Titles left alone are listed with the reason.
-2. **Rename.** The chosen titles, one at a time, with progress. Jellyfin is told
-   after each.
-3. **Check.** Each title must come back with the same TMDB id and the same
-   watched marks. If it does not within a few minutes, the run stops and says so.
+2. **Rename.** The chosen titles, one at a time, with progress. A title moves
+   completely or not at all. Jellyfin is told after each.
+3. **Check.** After the first title, and then after every ten, each must be
+   listed under its new name with the same TMDB id. Only then are the saved
+   watched marks and positions put back and does the run go on. If Jellyfin does
+   not follow within 15 minutes, the run stops and says so.
 4. **Undo.** Every move is written down before it is made. The last run can be
    undone, and an interrupted one continued.
 
-Titles with a documented name that lacks the id are listed too, not ticked.
+Every folder is renamed, also a documented one that lacks the id. Copies of a
+movie with the same TMDB id are joined in one folder as its versions; pictures
+and text files that the joined folder already has stay in the old one.
 
 A title is left alone when:
 
 - Jellyfin has no TMDB match for it, or no year;
-- two titles would end up in one folder;
-- a file's episode number is unknown, or Jellyfin and the file name disagree;
+- two shows would end up in one folder;
 - it is a disc folder (`VIDEO_TS`, `BDMV`);
 - it lies outside the media folder, is a link, or shares a file with another title;
 - a torrent in qBittorrent still uses its files, or someone is watching it.
+
+An episode whose number is unknown, or on which Jellyfin and the file name
+disagree, keeps its file name while its folder is renamed.
 
 Renames stay on one drive, so they take no time or space, and never overwrite: a
 taken name stops that title. Files that are not recognised move along with their
@@ -138,6 +145,9 @@ The bot is not changed: it keeps both when a copy is there and says so.
 8. Names carry the TMDB id (user), because it is more reliable. Jellyfin does
    not show it: its screens use the title from TMDB, and the version list shows
    only the label. Rejected: names without it, which read better in a folder.
+
+9. All folders are renamed, and copies of a movie are joined (user). The first
+   design left those with a documented name unticked and refused to join.
 
 ## Open questions
 
