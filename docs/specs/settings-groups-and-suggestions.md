@@ -1,6 +1,6 @@
 # Spec: settings in groups, and suggestions while typing
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#237
 
 ## Problem
