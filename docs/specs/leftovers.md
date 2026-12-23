@@ -39,14 +39,18 @@ low-quality titles; anything outside the media folder and qBittorrent; undo.
 |---|---|---|
 | Folder without a video | A title folder with no video anywhere in it, and only subtitles, pictures, metadata and text | Yes |
 | The same, with other files in it | Any file of another type | No |
-| Text or link file from a torrent site | `.txt`, `.url`, `.htm`, `.html` in a title folder, not named after one of its videos | Yes |
+| A folder whose only video is named `sample` | | No |
+| Text or link file from a torrent site | `.txt`, `.url`, `.htm`, `.html` in a title folder, not named after one of its videos, under 20 kB and not in a subtitle folder | Yes |
 | Sample video | Named `sample`, or ending in it, and under a tenth of the size of the title's largest video | Yes |
 | Program in a title or staging folder | `.exe`, `.scr`, `.bat`, `.cmd`, `.msi`, `.lnk` | Yes |
 | Staging, already in the library | Every video in it has a file of the same size in the library folder of the same title | Yes |
 | Staging, anything else with a video | "The library has no copy of this" | No |
-| Staging, no video | | Yes |
+| Staging, no video | Only files of no use without one | Yes |
+| Staging, holds files medialab does not know | An archive, for example | No |
 | Torrent whose job is finished or deleted | qBittorrent still lists it | Yes |
 | Torrent medialab never had a job for | "Not added by medialab" | No |
+
+Removing a torrent leaves its files, which are then judged on their own.
 
 An unknown thing is shown unticked rather than hidden or guessed at.
 
@@ -58,6 +62,7 @@ An unknown thing is shown unticked rather than hidden or guessed at.
   qBittorrent still has. Removing the torrent comes first.
 - Anything changed in the last hour.
 - Anything while Tidy names is running.
+- A folder that cannot be read in full, or that has a link in it.
 - Links, and anything outside the library and staging folders.
 
 ### The page
@@ -72,10 +77,9 @@ that deleting is permanent.
 | Service | Owns |
 |---|---|
 | medialab-contracts | `Leftover` (kind, title, reason, files, size, ticked, fingerprint), list, request and result |
-| torrent-downloader | A list of every torrent with hash, name, state and path |
-| medialab-orchestrator | The rules, `GET` and `POST /library/leftovers`, and the fix to deleting a download |
+| medialab-orchestrator | The rules, `GET /library/leftovers`, `POST /library/leftovers/remove`, and the fix to deleting a download |
 | medialab-web | The page |
-| medialab-setup | `doctor` prints the count and names the page; never a failure |
+| medialab (root) | `bin/medialab-doctor.sh` prints the count and names the page; never a failure |
 
 Deleting takes `files_lock`, works the list out again, and skips an item whose
 fingerprint no longer matches, saying so. One failure does not stop the rest.
@@ -107,7 +111,6 @@ None.
 
 ## Test plan
 
-- torrent-downloader: the list with every state, and qBittorrent away.
 - medialab-orchestrator: one test per row of the two lists above; a changed
   item is skipped; one failure leaves the others done; a missing drive; a
   folder that gains a video between preview and delete stays; deleting a
@@ -117,5 +120,5 @@ None.
 
 ## Rollout
 
-contracts, torrent-downloader, orchestrator, web, then medialab-setup. No
+contracts, orchestrator, web, then the doctor. No
 migration. Remove the page if it finds nothing for a few months.

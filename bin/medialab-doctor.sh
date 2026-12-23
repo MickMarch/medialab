@@ -23,6 +23,7 @@ GATEWAY_URL="${GATEWAY_URL:-http://127.0.0.1:8000}"
 WEB_URL="${WEB_URL:-http://127.0.0.1:8081}"
 BOT_SERVICE="medialab-bot"
 CURL_TIMEOUT_SECONDS=5
+LEFTOVERS_TIMEOUT_SECONDS=30
 # qBittorrent answers 403 to unauthenticated API calls; that still proves it is up.
 QB_UP_STATUSES="200 401 403"
 
@@ -152,6 +153,26 @@ case "${notice_state:-unknown}" in
   ok) row ok "discord messages" "no problems" ;;
   unknown) row WARN "discord messages" "the gateway does not say" ;;
   *) row WARN "discord messages" "${notice_state}; see Discord messages in the web UI settings" ;;
+esac
+
+# Leftovers never make the stack unhealthy. The key is read inside python so it
+# shows up neither in the output nor in the process list.
+leftovers="$(python - "${GATEWAY_URL}/api/v1/library/leftovers" "${REPO_ROOT}/medialab-orchestrator/.env" \
+  "${LEFTOVERS_TIMEOUT_SECONDS}" 2>/dev/null <<'PY'
+import json, sys, urllib.request
+
+url, env_file, timeout = sys.argv[1:]
+with open(env_file, encoding="utf-8") as lines:
+    key = next(line.split("=", 1)[1].strip().strip("\"'") for line in lines if line.startswith("API_KEY="))
+request = urllib.request.Request(url, headers={"X-API-Key": key})
+with urllib.request.urlopen(request, timeout=float(timeout)) as answer:
+    print(len(json.load(answer)["leftovers"]))
+PY
+)"
+case "${leftovers}" in
+  0) row ok "leftovers" "none" ;;
+  "") row ok "leftovers" "not checked" ;;
+  *) row ok "leftovers" "${leftovers} found; see Library, Clean up in the web UI" ;;
 esac
 
 # 5. Web UI answering
