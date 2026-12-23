@@ -29,17 +29,20 @@ web settings page and the bot's `/settings` both show it with no extra work.
 |---|---|
 | `off` | none |
 | `discreet` (default) | Check web UI for new media |
-| `full` | Stick Season 2 Episode 3 available; Avengers: Doomsday (Cam) available |
+| `full` | Stick Season 2 Episode 3 available |
 
-`(Cam)` is shown for any pre-release capture. A replaced cam reads
-"Avengers: Doomsday available in full quality". A season pack reads
+A cinema recording reads "Avengers: Doomsday available in cam quality", with "Still
+watching for the home release." while the movie is on Auto-download and not paused.
+The home release after it reads "Avengers: Doomsday available as home release,
+replacing the cam". A season pack reads
 "Stick Season 2 available".
 
 ### Who gets it
 
-Each person runs `/notifications on` in Discord once, and the bot messages
-them from then on. `/notifications off` stops it. Nobody has to find a user
-id, and nobody is messaged without asking.
+Everyone who is approved for the bot. Approving turns messages on, and the hello
+says so (MickMarch/medialab#236). `messages off` and `messages on` change it, and
+turned off stays off. It was a second switch first, and the first real downloads
+finished with nobody on the list.
 
 ### How it gets there
 
