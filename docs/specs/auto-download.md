@@ -1,7 +1,7 @@
 # Spec: Auto-download, one list for shows and movies
 
 Status: Approved
-Issue: MickMarch/medialab#205
+Issue: MickMarch/medialab#205, MickMarch/medialab#215 (one-tap download)
 
 ## Problem
 
@@ -79,6 +79,28 @@ paused: skipped by the poll at any point
   again until Retry. Pressing Download by hand on a listed movie counts as its
   download.
 - A movie already in Jellyfin is not downloaded; the picker says so.
+  Auto-download never adds a second copy by itself. Keep both or Replace is
+  asked only when the user presses Download. A cam on the list being replaced
+  by its home release is the one exception.
+
+### One-tap download
+
+A title, season or episode gets two buttons:
+
+| Button | Does |
+|---|---|
+| **Download** | Picks the best release at the preferred resolution, with the same picking step as Auto-download |
+| **Choose** | Opens the list of search results, as today |
+
+When Download finds nothing at the preferred resolution, nothing is downloaded
+yet. It names the best lower one and asks:
+
+> No 1080p found. Best available: 720p, 3.2 GB.
+> **Download 720p** | **Choose from list**
+
+With nothing at any resolution it says so and offers Choose. This holds
+whatever `pick_resolution_fallback` says: that setting is for automatic picks,
+where nobody is there to ask.
 
 ### Services
 
@@ -113,6 +135,11 @@ same VPN check as every download.
 5. Fakes are refused by date rather than by name; their names look right.
 6. The store keeps its `following` value for shows and movies alike, so there
    is no rename across every service and no lossy migration.
+7. One-tap Download asks before taking a lower resolution (user). Rejected:
+   taking it silently, as automatic picks do. The user is there to answer, and
+   would only notice while watching; nothing is upgraded later.
+8. Auto-download never makes a second copy of a movie already in the library
+   (user).
 
 ## Open questions
 
@@ -129,6 +156,9 @@ same VPN check as every download.
   deleted or failed job; a cam is deleted only after the replacement is done,
   and kept when it fails; migration keeps shows and pauses saved movies.
 - medialab-web: picker for each media type, single list, Start all, badges.
+- One-tap download: the preferred resolution downloads at once; only a lower
+  one asks and submits nothing until answered; nothing found offers the list;
+  the answer is the same with the fallback setting on or off.
 - medialab-bot: one-tap defaults for a movie and a show.
 
 ## Rollout
