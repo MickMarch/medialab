@@ -1,6 +1,6 @@
 # Spec: Private Discord bot, rude to strangers
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#213
 
 ## Problem
