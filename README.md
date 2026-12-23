@@ -17,7 +17,7 @@ which fronts every request and fans out to downstream workers.
 
 ```
 Discord user
-    | slash command                                   gluetun VPN namespace (tun0 only)
+    | private message                                 gluetun VPN namespace (tun0 only)
 medialab-bot ----------------> medialab-orchestrator --+--> | torrent-downloader -> qBittorrent | -> TMDB, trackers
 medialab-web (browser) ------>         | (gateway)      |    |        (127.0.0.1)   curl hook  |    through the tunnel
                                        |                |    +-------------------------|-------+
@@ -48,7 +48,7 @@ external workers) is the documented answer at 100x load, not the MVP.
 
 | Repo | Role | Client-facing | API |
 | --- | --- | --- | --- |
-| [medialab-bot](medialab-bot) | Discord slash-command UI | to users | [README](medialab-bot/README.md) |
+| [medialab-bot](medialab-bot) | Private Discord UI: messages and buttons | to users | [README](medialab-bot/README.md) |
 | [medialab-web](medialab-web) | Browser UI (jobs, delete, storage) | to users | [README](medialab-web/README.md) |
 | [medialab-orchestrator](medialab-orchestrator) | Gateway + job state machine | to the bot and the web UI | [README](medialab-orchestrator/README.md) |
 | [torrent-downloader](torrent-downloader) | qBittorrent + TMDB worker | no | [README](torrent-downloader/README.md) |

@@ -126,7 +126,7 @@ else
 fi
 
 # Jobs parked by the health poll. A warning, not a failure: the stack is up, a
-# job wants a human (see /jobs NEEDS_ATTENTION in Discord).
+# job wants a human (see Jobs in the web UI).
 needs_attention="$(printf '%s' "${health}" | python -c '
 import json, sys
 try:
@@ -135,7 +135,7 @@ except Exception:
     print(0)
 ' 2>/dev/null)"
 if [ "${needs_attention:-0}" -gt 0 ]; then
-  row WARN "jobs need attention" "${needs_attention} job(s); run /jobs NEEDS_ATTENTION in Discord"
+  row WARN "jobs need attention" "${needs_attention} job(s); see Jobs in the web UI"
 else
   row ok "jobs need attention" "none"
 fi

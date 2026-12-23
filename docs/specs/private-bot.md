@@ -34,14 +34,19 @@ person just writes to it:
 | They write | The bot |
 |---|---|
 | A title, such as `dune` | Searches it, as `/search` does today |
-| `menu`, `help`, `hi`, or anything of one or two characters | Shows the menu |
+| `menu`, `help`, `hi`, `hello`, `hey`, `start`, `?`, or an old command such as `/jobs` | Shows the menu |
 
 The menu is one message with buttons, so nothing has to be typed:
 
 > **Popular** | **Watchlist** | **Downloads** | **Jobs**
 > **Storage** | **Stop seeding** | **Delete** | **Messages on/off**
 
-Everything behind the buttons stays as it is. The answers to a title search end
+Short words are searched, not taken for the menu: "Up", "It" and "F1" are movies.
+
+Everything behind the buttons stays as it is. Three buttons ask one question
+first, in place of the options the commands had: Popular and Watchlist (movies or
+shows), and Jobs (which ones). `/settings` has no button. It needs a service, a
+setting and a value, and the web UI has all three on one page. The answers to a title search end
 with a **Menu** button.
 
 ### Everyone else
