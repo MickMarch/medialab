@@ -40,7 +40,7 @@ matter: `donwload dune pls` works.
 | Find a title or person | `dune`, `find dune 2021`, `movies with zendaya`, `who is in dune`, `trailer for dune` |
 | Download | `download dune`, `download the bear season 2`, `the bear s02e05`, `dune in 4k`, `show me versions of dune` |
 | Discover | `what's popular`, `popular horror movies`, `new shows` |
-| Auto-download | `auto download dune`, `follow the bear`, `follow the bear from season 3`, `pause the bear`, `resume`, `check the bear now`, `stop following the bear`, `my watchlist` |
+| Auto-download | `add dune to auto download`, `auto download dune`, `add the bear to my watchlist`, `follow the bear`, `follow the bear from season 3`, `pause the bear`, `resume`, `check the bear now`, `stop following the bear`, `my watchlist` |
 | Episodes | `episodes of the bear`, `what am I missing from the bear` |
 | Jobs | `what's downloading`, `is dune done`, `what failed`, `retry dune`, `dismiss dune`, `redo dune` |
 | Library | `do I have dune`, `what movies do I have`, `delete dune`, `delete the bear season 1` |
@@ -100,7 +100,11 @@ buttons from a title or from the menu:
   second copy, lower resolution) beside Choose; cast; trailer link; season and
   episode overview with what is missing.
 - **Person:** their movies and shows.
-- **Auto-download:** the options, pause, resume, check now, retry an episode, and
+- **Auto-download:** adding any movie or show, by phrase or with an
+  **Auto-download** button on every title, also one found by searching. It asks what
+  the web asks: for a movie, home release only or a cam until then; for a show, new
+  episodes only, from a season and episode, or from the beginning; and the
+  resolution. Then the options of one already on the list, pause, resume, check now, retry an episode, and
   the question about a season that has no pack.
 - **Jobs:** redo a finished one.
 - **Library:** a list, and deleting a movie, a season or a file. It replaces
