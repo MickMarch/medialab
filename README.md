@@ -94,8 +94,8 @@ bin/medialab-setup.sh setup
 
 `bin/medialab-setup.sh plan` shows what `setup` would write without writing
 it; `--custom` asks every tunable instead of only the required values. To move
-a running stack to the current pins, rebuild, verify, and roll back on
-failure:
+a running stack to the current pins, rebuild, verify, roll back on failure, and
+remove the Docker images and build cache that older versions left behind:
 
 ```bash
 bin/medialab-setup.sh update

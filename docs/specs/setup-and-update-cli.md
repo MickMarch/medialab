@@ -163,10 +163,16 @@ earlier phase's effect intact and visible.
 6. **Verify.** `bin/medialab-doctor.sh`, retried for up to the same window
    the host-setup acceptance allows (five minutes) because gluetun must pass
    its health check before the downloader starts.
-7. **Rollback** on verify failure unless `--no-rollback`: `git checkout` the
+7. **Clean up** while the doctor is green, also when nothing moved
+   (MickMarch/medialab#232). Remove images of built services whose tag is a
+   version, except the running one, the one before the update and the next
+   older one; then trim the build cache to 5 GB. Never forced, and a failure is
+   a warning. Other images, containers and volumes are never touched.
+   `--dry-run` lists what would go.
+8. **Rollback** on verify failure unless `--no-rollback`: `git checkout` the
    snapshot root commit, `git submodule update`, restore the `.env` files
-   from the backup, `bin/medialab-build.sh` (images for old tags are still
-   present, so this is a cache hit), compose `up -d`, doctor again. Reports
+   from the backup, `bin/medialab-build.sh` (images from before the update are
+   still present, so this is a cache hit), compose `up -d`, doctor again. Reports
    both doctor tables. The root checkout is left detached at the snapshot
    commit with a printed `git switch main` hint; the operator decides whether
    to retry.
