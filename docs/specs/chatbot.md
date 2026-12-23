@@ -111,8 +111,11 @@ buttons from a title or from the menu:
   Delete's list of jobs, which misses files medialab did not download.
 - **Website:** the address of the web UI at home, for someone who asks. No
   container can see the address of the host, so it is a setting of the gateway,
-  `web_address`, written down once in the web UI. While it is empty, the bot says
-  where it goes.
+  `web_address`, which `medialab-setup` asks for. An approved person can change it
+  in the bot too, with a button and a form, or by writing "change the link to
+  192.168.1.20" and pressing Save. The bot takes only addresses at home, so nobody
+  can lead the others to a copy of the login page elsewhere. It is the one setting
+  the bot can change (MickMarch/medialab#230).
 
 A preferred resolution in the phrase (`in 4k`) opens Choose at that resolution,
 because Download always uses the resolution from Settings.
