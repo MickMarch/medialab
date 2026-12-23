@@ -1,6 +1,6 @@
 # Spec: Auto-download, one list for shows and movies
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#205, MickMarch/medialab#215 (one-tap download)
 
 ## Problem
