@@ -1,6 +1,6 @@
 # Spec: Clean up leftovers
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#219
 
 ## Problem

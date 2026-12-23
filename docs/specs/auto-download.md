@@ -35,7 +35,8 @@ downloads ([media-notices.md](media-notices.md)).
 | Watchlist tabs Saved, Following | One list with a Movies / Shows / All toggle |
 
 The page stays "Watchlist". Turning a title on opens the picker in place, as
-Follow does now.
+Follow does now. "Paused" shows on the Watchlist page; the other pages say
+"Auto" for every title on the list.
 
 ### Movie options
 
@@ -102,17 +103,20 @@ With nothing at any resolution it says so and offers Choose. This holds
 whatever `pick_resolution_fallback` says: that setting is for automatic picks,
 where nobody is there to ask.
 
+A release that another job already has is refused with the reason, instead of
+being downloaded a second time.
+
 ### Services
 
 | Service | Owns |
 |---|---|
 | medialab-contracts | `MovieQuality`, movie options and state on `WatchlistItem`, `release_quality` on the pick |
-| torrent-downloader | `GET /discover/movie/{id}/availability` (cinema date, home date); `quality`, `tmdb_id` and title match on the pick endpoint |
+| torrent-downloader | `GET /discover/movie/{id}/availability` (cinema date, home date); `quality`, `title` and `year` on the pick endpoint, which must match the release name |
 | medialab-orchestrator | movie rows, the movie part of the poll, replace when done, migration |
 | medialab-web | the picker, the single list, badges |
 | medialab-bot | one tap Auto-download with the defaults, and stop |
 
-Movies run in the existing follow poll with its interval, seeder floor and the
+Movies run in the existing follow poll with its seeder floor and the
 same VPN check as every download.
 
 ### Existing entries
