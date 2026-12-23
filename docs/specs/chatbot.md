@@ -86,6 +86,10 @@ writing the title again.
 | Download, start or stop Auto-download, retry, dismiss, redo, stop seeding | Shows exactly what it understood, with one button to do it |
 | Delete | Shows the plan with what goes and how much space, then the red button. Writing "yes" does nothing |
 
+A trash can reaction on a message of the bot deletes that message
+(MickMarch/medialab#234), for approved people in private messages only. It stops
+nothing that was started.
+
 So a misunderstood phrase costs one ignored message, never a wrong download or a
 lost file. When a title matches several things, it shows a list to pick from.
 `delete`, `do I have` and `redo` look in the library first, `pause` and
