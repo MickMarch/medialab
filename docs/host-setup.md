@@ -220,7 +220,7 @@ copies the snapshot in and starts it again.
 
 Reboot and do not touch the keyboard. Within five minutes
 `bin/medialab-doctor.sh` is all `ok` (read `.doctor-boot.log`, run it over
-SSH, or ask the bot `/storage` from Discord). Passed on this host 2026-09-21
+SSH, or press Storage in the bot's menu in Discord). Passed on this host 2026-09-21
 with host qBittorrent: logon +21 s, lock +43 s, full stack by about +1 min.
 With the containerized stack allow another minute: gluetun must bring the
 tunnel up and pass its health check before qBittorrent and the downloader

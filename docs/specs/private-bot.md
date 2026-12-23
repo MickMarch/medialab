@@ -106,6 +106,8 @@ The commands registered in the server today are removed at the first start.
 - Write to the bot, then approve yourself in Settings.
 - In the Developer Portal: turn **Public Bot** off, and clear the bot's
   description. Its name and picture are public too, and "Media Lab" is a hint.
+- If `DISCORD_NOTIFY_WEBHOOK_URL` is set, use a channel only trusted people can
+  read: those notices name titles.
 
 ## Decisions
 
