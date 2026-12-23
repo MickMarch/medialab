@@ -152,7 +152,7 @@ except Exception:
 case "${notice_state:-unknown}" in
   ok) row ok "discord messages" "no problems" ;;
   unknown) row WARN "discord messages" "the gateway does not say" ;;
-  *) row WARN "discord messages" "${notice_state}; see Discord messages in the web UI settings" ;;
+  *) row WARN "discord messages" "${notice_state}; see Settings, Discord in the web UI" ;;
 esac
 
 # Leftovers never make the stack unhealthy. The key is read inside python so it
