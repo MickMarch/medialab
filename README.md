@@ -81,6 +81,10 @@ Jellyfin library registration and the doctor, streamed to the page.
 git clone --recurse-submodules https://github.com/MickMarch/medialab.git
 ```
 
+If you already have a library in the media folder, open Library and then Tidy
+names once Jellyfin has listed it. It shows what giving everything Jellyfin's
+recommended names would change, and renames only what you agree to.
+
 The same install from a terminal:
 
 ```bash
