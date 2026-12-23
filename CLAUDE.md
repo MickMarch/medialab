@@ -118,11 +118,11 @@ chosen at release time by the bump kind (`Added`/`Changed` -> minor,
 
 ## UI scope
 
-The Discord bot is for remote downloading away from home: search, pick,
-download, list, delete, and one-tap shortcuts. Any multi-step or stateful
-flow (browsing seasons and episodes, follow pickers, redo, pause and resume,
-per-episode controls) is web-only. A spec that puts such a flow in the bot
-must say why.
+The web UI has everything. The Discord bot is for using medialab away from
+home: it covers the everyday jobs (finding, downloading, Auto-download, jobs,
+the library), multi-step ones included. Upkeep (Tidy names, Clean up), Settings
+and approving people are web-only. In the bot, text alone never starts, stops
+or deletes anything; a button does.
 
 ## Environment
 
