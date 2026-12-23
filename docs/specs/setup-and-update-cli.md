@@ -163,7 +163,7 @@ earlier phase's effect intact and visible.
 6. **Verify.** `bin/medialab-doctor.sh`, retried for up to the same window
    the host-setup acceptance allows (five minutes) because gluetun must pass
    its health check before the downloader starts.
-7. **Clean up** once the doctor is green, or when nothing moved
+7. **Clean up** while the doctor is green, also when nothing moved
    (MickMarch/medialab#232). Remove images of built services whose tag is a
    version, except the running one, the one before the update and the next
    older one; then trim the build cache to 5 GB. Never forced, and a failure is
