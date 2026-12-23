@@ -169,8 +169,15 @@ that exists for 8096):
 netsh advfirewall firewall add rule name="medialab-web LAN" dir=in action=allow protocol=TCP localport=8081 profile=private
 ```
 
-Put the home LAN address in Settings as `web_address`, and the Discord bot gives
-it to approved people who write `link`.
+The Discord bot gives the home LAN address to approved people who write `link`.
+`medialab-setup` asks for it and fills in the one it finds. Later it is changed in
+the web UI (Settings, `web_address`) or in Discord (**Change address** under
+`link`).
+
+Reserve the address, or the router may hand out another one some day and the link
+stops working: open the router's page, find DHCP reservation (address reservation,
+static lease), pick this PC and save the address it has now. The PC itself stays on
+automatic addressing.
 
 Meshnet is the intended remote path; it needs no port forwarding and no
 public exposure. Never forward 8081 on the router.
