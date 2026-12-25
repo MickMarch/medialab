@@ -97,6 +97,7 @@ Cancelled or ended
 - A title without a date says what it waits for: the rest of a season that is
   under way, the next season TMDB lists without a date, or that no new season is
   announced, with the day of the last episode. Announced seasons come first.
+  Until its dates were read once, it says so.
 - A cancelled movie or show, and a show that has ended, stays followed but moves
   to the last section. A show with episodes still to come stays under its date.
 - **All titles** is today's Watchlist page, with its Movies / Shows toggle.
@@ -178,4 +179,6 @@ today changes, and nothing starts downloading because of the update.
 ## Rollout
 
 contracts, torrent-downloader, medialab-orchestrator, medialab-web and medialab-bot. One table for
-the remembered dates, no change to existing rows. Database backup first.
+the remembered dates, no change to existing rows. Database backup first. What a
+title waits for adds columns to that table, filled right after the update
+without messages; going back to an older gateway needs the backup.
