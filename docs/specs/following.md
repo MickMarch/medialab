@@ -63,7 +63,7 @@ default and shows the options there are now.
 - **Showtimes** opens a new tab with a Google search for
   "<title> showtimes near me". It is a plain link: nothing is sent until it is
   pressed, no location is added, and the address of this page is not passed on.
-  The Upcoming tab has it too on a movie in cinemas.
+  In the Upcoming tab it is in the section In cinemas now.
 - When either download button finds nothing for a movie, the answer offers
   **Follow, and download it when one appears**.
 - The download step of a show, where the season is chosen, also offers **New episodes from now on**, which
@@ -71,23 +71,32 @@ default and shows the options there are now.
 
 ### Following page
 
-Two tabs. **Upcoming** opens first when anything has a date:
+Two tabs. **Upcoming** opens first when anything has a date or is in cinemas:
 
 ```
+In cinemas now
+  The Hunger Games: Sunrise on the Reaping [Movie]  Out at home, 28 December  (Showtimes)
+  Dune: Part Three [Movie]                          No home release date yet  (Showtimes)
 Next 7 days
-  The Hunger Games: Sunrise on the Reaping   Out at home, 28 December
-  Stick, season 2 episode 10                 29 December
+  The Hunger Games: Sunrise on the Reaping [Movie]  Out at home, 28 December
+  Stick, season 2 episode 10 [Show]                 29 December
 Later
-  A Knight of the Seven Kingdoms, season 2   Starts 21 February
+  A Knight of the Seven Kingdoms, season 2 [Show]   Starts 21 February
 No date yet
-  Severance, Ted Lasso, ...
+  Severance [Show]                                  Season 3 announced
+  Pluribus [Show]                                   No new season announced. Last episode 23 December 2025
 Cancelled or ended
-  Stick                                      Cancelled
+  VisionQuest [Show]                                Ended
 ```
 
 - A movie has up to two entries, cinema and home. A show has its next episode;
   a season that has not started is one entry, "Starts".
-- Each entry has the icon of its level.
+- Each entry has the icon of its level and a Movie or Show badge, one per row.
+- A movie in cinemas is listed on top. It is under its home date too, once that
+  is known, and never under No date yet.
+- A title without a date says what it waits for: the rest of a season that is
+  under way, the next season TMDB lists without a date, or that no new season is
+  announced, with the day of the last episode. Announced seasons come first.
 - A cancelled movie or show, and a show that has ended, stays followed but moves
   to the last section. A show with episodes still to come stays under its date.
 - **All titles** is today's Watchlist page, with its Movies / Shows toggle.
@@ -150,11 +159,14 @@ today changes, and nothing starts downloading because of the update.
 10. In the bot, `resume` shows a button instead of acting at once, unlike the
     [chatbot](chatbot.md) design. A title with updates only may never have been
     meant for downloading.
+11. In cinemas now is a section of its own (user), and Showtimes is only there.
+    Beside a date in Next 7 days, the button and the date ran together on a phone.
 
 ## Test plan
 
 - contracts: level and upcoming shapes.
-- medialab-orchestrator: upcoming order, the season start, a show without a
+- medialab-orchestrator: upcoming order, what is in cinemas, what a title without
+  a date waits for, the season start, a show without a
   date, both movie dates; each message in the table; no message on the first
   reading, for a vanished date, or twice for one change; Updates only never
   downloads; a failed reading of one title does not stop the others.
