@@ -28,6 +28,12 @@ the selected colour while Search is open. The start page defaults to Discover.
 An earlier choice is forgotten once: saving any look had stored the old default,
 so the two cannot be told apart.
 
+### Titles already in the library
+
+The badge shows on the row, the opened card and the title's page. A movie then
+says "Already in your library." and offers only Another version..., which opens
+the list; a show offers Download more..., since episodes may be missing.
+
 ### The list
 
 ```
