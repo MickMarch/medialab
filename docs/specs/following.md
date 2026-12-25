@@ -30,6 +30,8 @@ every episode; calendar export.
 | Pause, badge Paused | level **Updates only** |
 | Running, badge Auto | level **Download automatically** |
 | Watchlist | Following |
+| Download (picks by itself) | **1-tap Download** |
+| Choose (opens the list) | **Download...** |
 | Settings group Auto-download | Following |
 
 Follow has a bell. The options open in place as today, with the level first;
@@ -39,17 +41,22 @@ Download automatically is the default and shows the options there are now.
 
 | Title | Buttons |
 |---|---|
-| Movie out at home | Download, Choose |
-| Movie not out at home | Follow, Choose, and its date when known |
-| Show | Download, Choose where they are today, Follow |
+| Movie out at home | 1-tap Download, Download... |
+| Movie in cinemas, not out at home | Follow, Download..., Showtimes, and its home date when known |
+| Movie not in cinemas yet | Follow, and its dates when known |
+| Show | 1-tap Download and Download... on a season or episode, Follow |
 | Anything followed | the bell filled in, which opens the level and Stop following |
 
 - "Out at home" is the rule Auto-download uses, including its fallback for thin
   data. When the dates cannot be read, all buttons are shown.
-- Choose stays on a movie in cinemas, for a cam by hand.
-- When Download or Choose finds nothing for a movie, the answer offers
+- Download... stays on a movie in cinemas, for a cam by hand.
+- **Showtimes** opens a new tab with a Google search for
+  "<title> showtimes near me". It is a plain link: nothing is sent until it is
+  pressed, no location is added, and the address of this page is not passed on.
+  The Upcoming tab has it too on a movie in cinemas.
+- When either download button finds nothing for a movie, the answer offers
   **Follow, and download it when one appears**.
-- The Download step of a show also offers **New episodes from now on**, which
+- The download step of a show, where the season is chosen, also offers **New episodes from now on**, which
   is Follow with Download automatically.
 
 ### Following page
@@ -116,6 +123,10 @@ today changes, and nothing starts downloading because of the update.
    shown what is worth keeping.
 5. No message per episode. A weekly show would drown the announcements.
 6. A released movie offers Follow only after nothing was found (user).
+7. 1-tap Download and Download... (user). "Choose" did not say that it
+   downloads. The dots mean a step comes first.
+8. Showtimes is a search link (user). Rejected: showing times here, which needs
+   a paid service and a location.
 
 ## Test plan
 
@@ -125,6 +136,7 @@ today changes, and nothing starts downloading because of the update.
   reading, for a vanished date, or twice for one change; Updates only never
   downloads; a failed reading of one title does not stop the others.
 - medialab-web: buttons for each row of the table, also without dates; the
+  Showtimes address with a title that needs escaping; the
   offer after an empty search; both tabs; the old address.
 - medialab-bot: the level, `upcoming`, old and new words.
 
