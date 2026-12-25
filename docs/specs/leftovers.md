@@ -69,8 +69,8 @@ An unknown thing is shown unticked rather than hidden or guessed at.
 
 ### The page
 
-"Clean up" next to "Tidy names" on the Library page. Items are grouped by kind,
-each with its reason, its size and its files on request. A total follows the
+"Clean up" next to "Tidy names" in Settings > Maintenance. Items are grouped by
+kind, each with its reason, its size and its files on request. A total follows the
 ticks. The button names the count and size, and a dialog repeats them and says
 that deleting is permanent.
 
