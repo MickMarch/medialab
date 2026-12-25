@@ -53,6 +53,8 @@ default and shows the options there are now.
 | Movie in cinemas, not out at home | Follow, Download..., Showtimes, and its home date when known |
 | Movie not in cinemas yet | Follow, and its dates when known |
 | Show | 1-tap Download and Download... on a season or episode, Follow |
+| Movie in the library | "Already in your library.", Another version... (the list), no 1-tap Download |
+| Show in the library | Download more... (its episodes), Follow |
 | Anything followed | the icon of its level and "Following", which opens the level and Stop following |
 
 - "Out at home" is the rule Auto-download uses, including its fallback for thin

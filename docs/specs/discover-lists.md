@@ -22,9 +22,18 @@ Discord bot's lists; seasons of the southern hemisphere.
 ### Menu
 
 Discover, Watchlist, Library, Jobs, Settings, then a magnifying glass that
-opens the Search page. The icon has the label "Search" for screen readers and
-the selected colour while Search is open. The start page defaults to Discover;
-a start page someone chose in Settings stays.
+opens the Search page. What to search for (all titles, movies, shows, people) is
+one dropdown inside the search bar, before its button. The icon has the label "Search" for screen readers and
+the selected colour while Search is open. The start page defaults to Discover.
+An earlier choice is forgotten once: saving any look had stored the old default,
+so the two cannot be told apart.
+
+### Titles already in the library
+
+The badge shows on the row, the opened card and the title's page. A movie then
+says "Already in your library." and offers only Another version..., which opens
+the list; a show offers Download more..., which opens its episodes, where each
+says whether it is there.
 
 ### The list
 
@@ -52,7 +61,7 @@ nobody can choose. One that does not know it shows nothing in its place.
 | Winter | 1 January to 19 March, except while Valentine's is shown | keywords winter, snow; no christmas, no horror | not offered |
 | Kids | always | genre Family, rated G or PG in the US | genre Kids |
 
-At most one seasonal list is shown. In between there is none.
+Days are those at home (`TZ`), not UTC. At most one seasonal list is shown. In between there is none.
 
 "Best rated" needs 3000 votes, so a film with a handful of perfect scores does
 not lead. A title in both halves of Valentine's appears once on a page.
@@ -66,8 +75,8 @@ not lead. A title in both halves of Valentine's appears once on a page.
 | medialab-orchestrator | passes it on, with the library flags as today |
 | medialab-web | the menu, the select, the names |
 
-`list` and `genre` together are refused. A list out of season still answers, so
-an old link works. Lists are cached like Discover today.
+`list` and `genre` together are refused. A list out of season still answers
+here; the page shows Trending for one that is not on offer. Lists are cached like Discover today.
 
 ## Decisions
 

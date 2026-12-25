@@ -93,6 +93,9 @@ services:
     network_mode: "service:gluetun"
     env_file:
       - ./torrent-downloader/.env
+    environment:
+      # Seasonal Discover lists follow the day at home.
+      TZ: ${TZ:-UTC}
     volumes:
       # diskcache store: the hash -> {media_type, host_path, tmdb_id} entries
       # the orchestrator reads at completion, plus TMDB/search caches. Without
