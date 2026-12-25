@@ -1,6 +1,6 @@
 # Spec: Discover first, with seasonal and Kids lists
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#241
 
 ## Problem
