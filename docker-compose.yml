@@ -166,6 +166,8 @@ services:
     image: medialab/medialab-bot:${MEDIALAB_BOT_VERSION:-dev}
     env_file:
       - ./medialab-bot/.env
+    environment:
+      TZ: ${TZ:-UTC}
     # DNS deliberately follows Docker's embedded resolver (and so the host).
     # Pinning public resolvers here (1.1.1.1 / 8.8.8.8) was tried on 2026-08-17
     # to survive host VPN tunnels cycling; with a VPN that blocks direct

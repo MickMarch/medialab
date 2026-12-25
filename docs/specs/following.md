@@ -81,11 +81,15 @@ Later
   A Knight of the Seven Kingdoms, season 2   Starts 21 February
 No date yet
   Severance, Ted Lasso, ...
+Cancelled or ended
+  Stick                                      Cancelled
 ```
 
 - A movie has up to two entries, cinema and home. A show has its next episode;
   a season that has not started is one entry, "Starts".
 - Each entry has the icon of its level.
+- A cancelled movie or show, and a show that has ended, stays followed but moves
+  to the last section. A show with episodes still to come stays under its date.
 - **All titles** is today's Watchlist page, with its Movies / Shows toggle.
 - `/watchlist` keeps working and leads to the new page.
 
@@ -100,11 +104,13 @@ them. A difference makes a message, in one message when there are several:
 | Date moved | Star Wars: Starfighter moved from 26 May to 2 June (cinema). |
 | Updates only, movie out at home | Dune: Part Three is out at home. |
 | Updates only, season starts | Silo: season 4 starts today. |
+| Cancelled | Stick was cancelled. |
+| Show ended | Silo has ended. |
 
 - The first reading of a title is only remembered, so an update or a new follow
   sends nothing.
 - A date that disappears is not a message. The next one counts as moved.
-- Downloaded titles keep today's message instead of the last two.
+- Downloaded titles keep today's message instead of the two for updates only.
 - They use the existing delivery, tracking, on/off per person and detail
   setting. With titles off it says "There is news about something you follow."
 
@@ -113,7 +119,7 @@ them. A difference makes a message, in one message when there are several:
 | Service | Owns |
 |---|---|
 | medialab-contracts | `FollowLevel`, `UpcomingRelease`, `UpcomingResponse` |
-| torrent-downloader | nothing new: episodes and availability exist |
+| torrent-downloader | whether a movie was cancelled; episodes and dates exist |
 | medialab-orchestrator | the daily reading, `GET /watchlist/upcoming`, the messages, whether a movie is out at home |
 | medialab-web | buttons, Following page |
 | medialab-bot | the words, the level, `upcoming`; "auto-download" is still understood |
@@ -137,6 +143,8 @@ today changes, and nothing starts downloading because of the update.
    downloads. The dots mean a step comes first.
 8. Showtimes is a search link (user). Rejected: showing times here, which needs
    a paid service and a location.
+9. A section and a message for cancelled titles (user). Ended shows go with them:
+   both mean that nothing more is to come.
 
 ## Test plan
 
@@ -152,5 +160,5 @@ today changes, and nothing starts downloading because of the update.
 
 ## Rollout
 
-contracts, medialab-orchestrator, medialab-web and medialab-bot. One table for
+contracts, torrent-downloader, medialab-orchestrator, medialab-web and medialab-bot. One table for
 the remembered dates, no change to existing rows. Database backup first.
