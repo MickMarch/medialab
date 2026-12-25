@@ -32,7 +32,8 @@ so the two cannot be told apart.
 
 The badge shows on the row, the opened card and the title's page. A movie then
 says "Already in your library." and offers only Another version..., which opens
-the list; a show offers Download more..., since episodes may be missing.
+the list; a show offers Download more..., which opens its episodes, where each
+says whether it is there.
 
 ### The list
 
