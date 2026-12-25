@@ -103,12 +103,14 @@ them. A difference makes a message, in one message when there are several:
 | First date | Severance: season 3 starts 14 May. |
 | Date moved | Star Wars: Starfighter moved from 26 May to 2 June (cinema). |
 | Updates only, movie out at home | Dune: Part Three is out at home. |
-| Updates only, season starts | Silo: season 4 starts today. |
+| Updates only, season starts | Silo: season 4 starts today, 2 March. |
 | Cancelled | Stick was cancelled. |
 | Show ended | Silo has ended. |
 
 - The first reading of a title is only remembered, so an update or a new follow
   sends nothing.
+- A movie or season is told as out once, also when its date was gone for a while.
+  A movie that TMDB never gives a home date is told when the fallback counts it as out.
 - A date that disappears is not a message. The next one counts as moved.
 - Downloaded titles keep today's message instead of the two for updates only.
 - They use the existing delivery, tracking, on/off per person and detail
@@ -145,6 +147,9 @@ today changes, and nothing starts downloading because of the update.
    a paid service and a location.
 9. A section and a message for cancelled titles (user). Ended shows go with them:
    both mean that nothing more is to come.
+10. In the bot, `resume` shows a button instead of acting at once, unlike the
+    [chatbot](chatbot.md) design. A title with updates only may never have been
+    meant for downloading.
 
 ## Test plan
 
