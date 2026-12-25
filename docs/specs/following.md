@@ -1,6 +1,6 @@
 # Spec: Follow, with upcoming release dates
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#242
 
 ## Problem
