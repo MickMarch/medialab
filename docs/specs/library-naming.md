@@ -81,7 +81,7 @@ cam that medialab did not download is asked about.
 
 ### Tidy names
 
-A button on the Library page, for the whole library or one title. Setup and the
+In Settings > Maintenance, for the whole library. Setup and the
 README mention it for people who bring a library; nothing starts by itself.
 
 1. **Preview.** Each title that would change, old name above new, with a
