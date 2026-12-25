@@ -34,8 +34,16 @@ every episode; calendar export.
 | Choose (opens the list) | **Download...** |
 | Settings group Auto-download | Following |
 
-Follow has a bell. The options open in place as today, with the level first;
-Download automatically is the default and shows the options there are now.
+Each level has an icon, used wherever a followed title appears:
+
+| Level | Icon |
+|---|---|
+| Download automatically | a download arrow with a small clock at its upper right |
+| Updates only | a bell |
+
+The button of a title nobody follows says Follow. The options open in place as
+today, with the level first, each with its icon; Download automatically is the
+default and shows the options there are now.
 
 ### Buttons on a title
 
@@ -45,7 +53,7 @@ Download automatically is the default and shows the options there are now.
 | Movie in cinemas, not out at home | Follow, Download..., Showtimes, and its home date when known |
 | Movie not in cinemas yet | Follow, and its dates when known |
 | Show | 1-tap Download and Download... on a season or episode, Follow |
-| Anything followed | the bell filled in, which opens the level and Stop following |
+| Anything followed | the icon of its level and "Following", which opens the level and Stop following |
 
 - "Out at home" is the rule Auto-download uses, including its fallback for thin
   data. When the dates cannot be read, all buttons are shown.
@@ -75,7 +83,7 @@ No date yet
 
 - A movie has up to two entries, cinema and home. A show has its next episode;
   a season that has not started is one entry, "Starts".
-- Each entry says whether it is downloaded automatically.
+- Each entry has the icon of its level.
 - **All titles** is today's Watchlist page, with its Movies / Shows toggle.
 - `/watchlist` keeps working and leads to the new page.
 
@@ -113,7 +121,7 @@ today changes, and nothing starts downloading because of the update.
 
 ## Decisions
 
-1. Follow, with two levels (user). Rejected: Subscribe, which sounds like
+1. Follow, with two levels and an icon for each (user). Rejected: Subscribe, which sounds like
    paying; Only tell me, which sounds silly.
 2. This reverses decisions 1 and 2 of [auto-download.md](auto-download.md), the
    name and "no bookmarks". Updates only is not a bookmark: it reports.
