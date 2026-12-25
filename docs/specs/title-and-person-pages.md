@@ -44,8 +44,8 @@ Non-goals:
 
 | Need | TMDB call | Calls |
 |---|---|---|
-| Movie page and the card's cast row | `GET /movie/{id}?append_to_response=credits,release_dates` | 1 |
-| Show page and the card's cast row | `GET /tv/{id}?append_to_response=aggregate_credits,content_ratings` | 1 |
+| Movie page and the card's cast row | `GET /movie/{id}?append_to_response=credits,release_dates,external_ids` | 1 |
+| Show page and the card's cast row | `GET /tv/{id}?append_to_response=aggregate_credits,content_ratings,external_ids` | 1 |
 | Person page, every page size, filter and sort | `GET /person/{id}?append_to_response=combined_credits` | 1 |
 | People search, one page of 20 | `GET /search/person?query=...&page=N` | 1 |
 
@@ -78,7 +78,7 @@ A 404 from TMDB becomes `404 TMDB_NOT_FOUND`. TMDB down becomes the existing
 - `CrewMember`: `person_id`, `name`, `job` (a show joins its jobs), `department`,
   `profile_path`.
 - `TitleDetail`:
-  - The title: `media_type`, `tmdb_id`, `title`, `year`, `tagline`, `overview`,
+  - The title: `media_type`, `tmdb_id`, `imdb_id`, `title`, `year`, `tagline`, `overview`,
     `genres`, `runtime_minutes` (a show's typical episode runtime), `status`,
     `vote_average`, `certification` (a US release date or content rating, when
     present), `poster_path`, `backdrop_path`.
@@ -164,6 +164,9 @@ the query string (`?mode=people`).
 **Title page** `/titles/{media_type}/{tmdb_id}`:
 - A backdrop banner, the poster, the title and year, the tagline, and a facts
   line (certification, runtime, genres, status, rating).
+- Links to IMDb and Rotten Tomatoes, in a new tab (MickMarch/medialab#252).
+  IMDb opens the title by the id TMDB gives, or a search without one. TMDB has
+  no Rotten Tomatoes id, so that link is always a search. Scores are not shown.
 - The overview, then the same actions block as a card (Download into a
   `.download-slot`, Save / Follow, Watch trailer). Shows also link to the
   existing `/shows/{tmdb_id}` season browser.
