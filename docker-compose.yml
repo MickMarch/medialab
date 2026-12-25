@@ -135,6 +135,8 @@ services:
       # How the host, and so Jellyfin, names the /media mount below. Deleting
       # from the Library page matches Jellyfin's paths against it.
       MEDIA_HOST_DIR: ${MEDIA_HOST_DIR}
+      # Release dates are read in the morning and count by the day at home.
+      TZ: ${TZ:-UTC}
     ports:
       # Loopback only: the bot and the web UI reach the gateway over the compose
       # network, the completion hook from inside gluetun's namespace. Nothing
@@ -164,6 +166,8 @@ services:
     image: medialab/medialab-bot:${MEDIALAB_BOT_VERSION:-dev}
     env_file:
       - ./medialab-bot/.env
+    environment:
+      TZ: ${TZ:-UTC}
     # DNS deliberately follows Docker's embedded resolver (and so the host).
     # Pinning public resolvers here (1.1.1.1 / 8.8.8.8) was tried on 2026-08-17
     # to survive host VPN tunnels cycling; with a VPN that blocks direct
@@ -184,6 +188,8 @@ services:
     image: medialab/medialab-web:${MEDIALAB_WEB_VERSION:-dev}
     env_file:
       - ./medialab-web/.env
+    environment:
+      TZ: ${TZ:-UTC}
     ports:
       # Browser UI; a second thin client of the gateway beside the bot.
       - "8081:8080"
