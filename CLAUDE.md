@@ -120,7 +120,7 @@ chosen at release time by the bump kind (`Added`/`Changed` -> minor,
 
 The web UI has everything. The Discord bot is for using medialab away from
 home: it covers the everyday jobs (finding, downloading, Auto-download, jobs,
-the library), multi-step ones included. Upkeep (Tidy names, Clean up), Settings
+the library, and the list of what needs an admin), multi-step ones included. Upkeep (Tidy names, Clean up), Settings
 and approving people are web-only, except the address of the web UI, which the bot
 can change too. In the bot, text alone never starts, stops
 or deletes anything; a button does.
