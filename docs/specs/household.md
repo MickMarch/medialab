@@ -301,7 +301,8 @@ To try before the part that needs it is built:
 
 Four parts, each live before the next.
 
-1. Names: web, bot.
+1. Names: contracts and orchestrator (chosen seasons, no later episodes, jobs of one title), then
+   web and bot.
 2. Coming Up: contracts, orchestrator, web. Then the test with a second person.
 3. People: contracts, jellyfin, orchestrator, web and bot, in one update. Database backup first.
    Everyone signs in again.
