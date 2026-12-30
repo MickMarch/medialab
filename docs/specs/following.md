@@ -17,7 +17,7 @@ Goal: one word, **Follow**, for "keep me posted", with a choice of whether to
 download too; the button only where it makes sense; a page of dates; a message
 when a date is announced or moves.
 
-Non-goals: a notification centre in the web UI; per-person lists; a message for
+Non-goals: a notification centre in the web UI (now [notification-centre.md](notification-centre.md)); per-person lists; a message for
 every episode; calendar export.
 
 ## Design
