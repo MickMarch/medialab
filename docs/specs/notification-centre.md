@@ -1,6 +1,6 @@
 # Spec: Notification centre
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#258
 
 ## Problem
