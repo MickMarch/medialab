@@ -1,6 +1,6 @@
 # Spec: medialab for the whole household
 
-Status: Draft
+Status: Approved
 Issues: MickMarch/medialab#260 (names), #261 (Coming Up), #262 (people and roles),
 #263 (needs an admin)
 
@@ -172,7 +172,7 @@ One list, kept by the gateway, with the same contents in the web UI and in Disco
 | Over a limit | Alex wants all of ER. 98 GB was added, 11 seasons wait. | Add the rest, Leave it at this |
 | Season without a pack | Silo season 3 is not there as one download. | the choices Following has today |
 | Done with it | Alex is done with Arrival, 14 GB. | Delete, Keep |
-| New person | "alex" wants to use medialab. | Approve, Approve as admin, Refuse |
+| New person | "alex" wants to use medialab. | Approve, Approve as admin, Refuse; in Discord a link to the web page |
 
 - **Nothing waits for a quick answer.** An item stays until someone deals with it or it solves
   itself, also after a restart. Dealt with in one place, it is gone in the other; a press on
@@ -253,15 +253,16 @@ people are stored.
 10. One attention list for both places (user), so there is nothing to keep equal.
 11. "Alex added Dune" is not a message by itself. Rejected as noise; the name is on the card
     and on the ready message.
+12. A new person is approved in the web UI only (user). The bot shows the item with a link, as
+    [private-bot.md](private-bot.md) has it. Rejected: approving from Discord, where a stolen
+    account could let anyone in.
+13. 100 GB per request and 50 GB free to start with (user). Both can be changed.
+14. The library filters, deleting several titles and the notification centre are finished
+    first (user), with the new names in them.
 
 ## Open questions
 
-1. **Approving a new person from Discord?** Proposed: no. The item is on the list there, with a
-   link to the web page, as [private-bot.md](private-bot.md) has it. Otherwise a stolen Discord
-   account could let anyone in.
-2. **Are 100 GB per request and 50 GB free the right starting values?** Both can be changed.
-3. **What goes first?** Proposed: finish the library filters, deleting several titles and the
-   notification centre, with the new names in them, then part 1.
+None.
 
 ## Not verified yet
 
