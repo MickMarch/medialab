@@ -90,6 +90,18 @@ A trash can reaction on a message of the bot deletes that message
 (MickMarch/medialab#234), for approved people in private messages only. It stops
 nothing that was started.
 
+**Clearing the chat** (MickMarch/medialab#254). `clear messages`, `clear chat` or
+the menu's **Clear chat** counts the bot's messages in the private chat and shows
+"Delete my 214 messages?" with one red button. After it is pressed the bot deletes
+them, newest first, and leaves nothing behind but a short note that goes away by itself.
+
+- Only the bot's own messages. Discord does not let a bot delete the other person's
+  messages in a private chat, and the answer says so.
+- Discord has no way to delete several at once there, so many messages take a while.
+  The bot keeps answering meanwhile, and what it sends after the press stays.
+- Interrupted by a restart, it stops; writing it again deletes the rest.
+- It touches no download, no job and no message that is still to be delivered.
+
 So a misunderstood phrase costs one ignored message, never a wrong download or a
 lost file. When a title matches several things, it shows a list to pick from.
 `delete`, `do I have` and `redo` look in the library first, `pause` and
