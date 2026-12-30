@@ -90,7 +90,7 @@ A trash can reaction on a message of the bot deletes that message
 (MickMarch/medialab#234), for approved people in private messages only. It stops
 nothing that was started.
 
-**Clearing the chat** (MickMarch/medialab#254, Draft). `clear messages`, `clear chat` or
+**Clearing the chat** (MickMarch/medialab#254). `clear messages`, `clear chat` or
 the menu's **Clear chat** counts the bot's messages in the private chat and shows
 "Delete my 214 messages?" with one red button. After it is pressed the bot deletes
 them, newest first, and leaves nothing behind but a short note that goes away by itself.

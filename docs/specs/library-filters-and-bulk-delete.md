@@ -1,6 +1,6 @@
 # Spec: Library page: sorting, filters and deleting several titles
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#256 (sorting and filters), MickMarch/medialab#255 (deleting several)
 
 ## Problem
