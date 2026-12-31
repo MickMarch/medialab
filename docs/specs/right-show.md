@@ -113,6 +113,7 @@ what needs attention. A list compares its own results; the title page and
 Coming Up ask TMDB whether another show has the name. A name that already ends
 in its country gets none beside it. The country is written "USA", "UK" or as
 TMDB names it, and is left out when TMDB does not answer.
+Titles in the library keep the names Jellyfin has.
 
 ### 5. What is already there
 
