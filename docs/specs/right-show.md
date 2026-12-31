@@ -98,6 +98,12 @@ the reason, the release name and two buttons:
 - **It's the right one**: place it.
 - **Wrong show**: delete it, never pick that release again, search again.
 
+Only releases that medialab chose are checked, by Auto-download, the one-button
+download or "Try another copy". A sound track without a known language holds
+nothing, whatever the other tracks say. A file that cannot be read holds
+nothing either. A show whose name ends in a country shares the name of the one
+without it. Until somebody answers, "Try again" is refused.
+
 ### 4. Seeing which show it is
 
 When two shows in a result list share a name, each card shows its country and
@@ -126,10 +132,10 @@ same two buttons. It deletes nothing by itself.
 Two shows with the same name, language and length, whose releases name neither
 country nor year, cannot be told apart when both aired before the upload.
 
-## Open questions
-
-1. Which reader to use for language and length. The gateway image has none
-   today. To be settled by a trial on real files before part 3 is built.
+5. PyAV reads the files. It gave the same answers as ffprobe and MediaInfo,
+   was the fastest, and comes as one Python package. It runs in a process of
+   its own with a time limit, since a broken file can crash it, and only opens
+   video files, never a list that points elsewhere.
 
 ## Test plan
 
