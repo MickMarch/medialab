@@ -1,6 +1,6 @@
 # Spec: medialab for the whole household
 
-Status: Approved
+Status: Shipped
 Issues: MickMarch/medialab#260 (names), #261 (Coming Up), #262 (people and roles),
 #263 (needs an admin)
 
@@ -225,7 +225,7 @@ item, and a number on the menu link.
 | `GET`, `PUT /household/{id}/picture` | the picture |
 | `GET /attention` | the items the person may act on |
 | `POST /attention/{id}/{action}` | do it; refused when already done |
-| `POST /attention/ask` | hand an own stuck download to an admin |
+| `POST /attention/{id}/ask_admin` | hand an own stuck download to an admin |
 | `POST /library/{item_id}/done-with` | ask for a title to be deleted |
 
 The gateway's `/people` is about actors, hence `/household`.
