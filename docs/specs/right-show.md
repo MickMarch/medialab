@@ -1,6 +1,6 @@
 # Spec: the right show, and falling back by itself
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#274
 
 ## Problem
@@ -117,9 +117,12 @@ Titles in the library keep the names Jellyfin has.
 
 ### 5. What is already there
 
-A check over finished show downloads compares each release name with its title
-using the rules of part 1 and lists mismatches under Needs attention, with the
-same two buttons. It deletes nothing by itself.
+Not built. A check over finished show downloads was to list the ones whose
+release name does not fit. The name rules of part 1 and the sound and length
+rules of part 3 were run once over an existing library instead and found
+nothing, and since then every automatic download is checked before it is placed.
+What is left for it is what a person picks by hand, which is their choice.
+Worth another look when a wrong show turns up in a library.
 
 ## Decisions
 
@@ -151,11 +154,11 @@ country nor year, cannot be told apart when both aired before the upload.
 - medialab-orchestrator: the poll passes title, year, countries and air date;
   each fallback step, and that no step asks; waiting seasons continue; a pack
   with missing episodes; each hold rule, and that untagged files pass; both
-  buttons; the check over finished downloads deletes nothing.
+  buttons.
 - medialab-web, medialab-bot: country only on shared names; both buttons.
 
 ## Rollout
 
 Contracts first, then downloader before gateway, then web and bot. Part 1 goes
 live on its own first, since wrong downloads are happening now. Then part 2,
-then parts 3 to 5.
+then parts 3 and 4.
