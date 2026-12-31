@@ -1,6 +1,6 @@
 # Spec: a download that nobody shares
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#280
 
 ## Problem
