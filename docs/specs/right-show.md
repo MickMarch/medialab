@@ -1,0 +1,140 @@
+# Spec: the right show, and falling back by itself
+
+Status: Approved
+Issue: MickMarch/medialab#274
+
+## Problem
+
+Auto-download took ten episodes of other versions for the Czech/Slovak
+"Love Island" (2021), and a season of "12 Monkeys" for "12 12 12" (2026). The
+files that finished were renamed to the wanted episodes and reported as done.
+
+- The follow poll asks for a pick without the title and year, so the title
+  check that movies get never runs for shows.
+- That check ignores the country: "Love Island US" passes for any
+  "Love Island", and fails for "Love Island USA".
+- Nothing looks at the file after the download.
+- A season without a season pack waits for a person to choose.
+
+An existing file is not overwritten: a second one gets a numbered name. The
+wrong file still counts as the episode.
+
+## Goal and non-goals
+
+Goal: an automatic download is for the right show or is not placed without a
+person. What cannot be found as one download is looked for in smaller parts,
+without a question.
+
+Non-goals: recognising a show from its picture or sound; blocking what a
+person picks by hand (the mismatch is shown, the choice stays theirs);
+replacing episodes that are already in the library.
+
+## Design
+
+| Service | Owns |
+|---|---|
+| medialab-contracts | origin countries and original language of a show, the hold reason, the series scope |
+| torrent-downloader | country and upload date rules, picking a whole-series release |
+| medialab-orchestrator | passing title, year, countries and air date; the fallback; the check after downloading |
+| medialab-web, medialab-bot | the country beside titles that share a name; the two buttons on a held download |
+
+### 1. Before downloading
+
+The poll passes the title, year, origin countries and air date with every pick.
+
+| Release name says | Result |
+|---|---|
+| another title | refused |
+| the title and a country the show is from ("US" and "USA" are the same) | accepted |
+| the title and another country | refused |
+| the title and another start year | refused |
+| the title alone, and the wanted title itself ends in a country | refused |
+| the title alone otherwise | accepted, and checked after downloading |
+
+A release uploaded more than two days before the episode aired is refused. For
+a season the first episode counts. A missing date refuses nothing. Some sites
+show every old upload as one year old. That makes a release look newer than it
+is, never older, so the rule cannot refuse a right one because of it.
+
+### 2. Falling back
+
+1. **Whole series**: only when everything from the first episode is wanted, the
+   show has ended, it has two seasons or more, and none of it is in the library
+   or on its way.
+2. **Whole seasons**: as today, then once more with the longer search and the
+   lower seeder floor.
+3. **Single episodes**: in the same check, for every season still missing.
+
+Episodes a pack turns out not to contain are looked for again one by one.
+Limits on size and free space apply to each step. The choices "Search longer",
+"Accept fewer seeders" and "Episode by episode" and the matching notice go
+away. Seasons waiting for a choice continue with single episodes.
+
+### 3. After downloading
+
+Before an automatic show download is placed, its sound languages and length are
+read from the file. It is held when:
+
+- the sound is tagged, and has neither the show's original language nor
+  English; or
+- another show has the same name, and the original language is missing; or
+- the length is less than half or more than double the listed one.
+
+An untagged language or an unlisted length holds nothing. For a pack, most of
+the episodes must fail before it is held.
+
+A held download stays out of the library and appears under Needs attention with
+the reason, the release name and two buttons:
+
+- **It's the right one**: place it.
+- **Wrong show**: delete it, never pick that release again, search again.
+
+### 4. Seeing which show it is
+
+When two shows in a result list share a name, each card shows its country and
+year. The title page and Coming Up show the same for such a show.
+
+### 5. What is already there
+
+A check over finished show downloads compares each release name with its title
+using the rules of part 1 and lists mismatches under Needs attention, with the
+same two buttons. It deletes nothing by itself.
+
+## Decisions
+
+1. Refuse on the name first, look at the file second. Checking only the file
+   would download the wrong show every time.
+2. A bare title is accepted for a show that shares its name. Refusing it would
+   leave the UK "Love Island" with almost nothing, since its releases rarely
+   name the country.
+3. Hold, not delete. The check can be wrong, and a download is slow to repeat.
+4. Whole-series packs were left out of season packs because a wrong parse could
+   place a wrong season. Files are placed by the season in their own name, and a
+   file without one is held.
+
+## Known limits
+
+Two shows with the same name, language and length, whose releases name neither
+country nor year, cannot be told apart when both aired before the upload.
+
+## Open questions
+
+1. Which reader to use for language and length. The gateway image has none
+   today. To be settled by a trial on real files before part 3 is built.
+
+## Test plan
+
+- torrent-downloader: every row of the name table with the real Love Island,
+  Botched, Euphoria and 12 Monkeys names; the date rule with early, late,
+  missing and "one year old" dates; whole-series names.
+- medialab-orchestrator: the poll passes title, year, countries and air date;
+  each fallback step, and that no step asks; waiting seasons continue; a pack
+  with missing episodes; each hold rule, and that untagged files pass; both
+  buttons; the check over finished downloads deletes nothing.
+- medialab-web, medialab-bot: country only on shared names; both buttons.
+
+## Rollout
+
+Contracts first, then downloader before gateway, then web and bot. Part 1 goes
+live on its own first, since wrong downloads are happening now. Then part 2,
+then parts 3 to 5.
