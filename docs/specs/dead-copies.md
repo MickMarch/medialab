@@ -41,9 +41,12 @@ All of these, checked by the health poll:
   setting, 0 turns this off);
 - nobody with a whole copy is known, and the people connected do not have all
   parts between them;
-- qBittorrent is connected through the VPN. While it is not, nothing is dead.
+- qBittorrent reaches others: data came for some download lately, or a tracker
+  answered. While it does not, for example without the VPN, nothing is dead;
+- all of this held for an hour on end while medialab watched. Trackers take a
+  while to answer after a start, and the computer can have been off overnight.
 
-The time counts from qBittorrent's own last activity, or from when the download
+The time counts from qBittorrent's own last activity (sending counts too), or from when the download
 was added, so a restart of medialab does not start it again.
 
 ### What happens
@@ -52,18 +55,21 @@ was added, so a restart of medialab does not start it again.
    does. The dead copy is not picked again for that episode, season or movie.
 2. **A season pack without another good pack**: Auto-download goes on with
    single episodes, as when no pack is found.
-3. **Three copies were dead, or there is no other one**: it goes under Needs
+3. **Three copies were dead, there is no other one, or three searches broke
+   off**: it goes under Needs
    attention: "Nobody is sharing it." The buttons are Try another copy, Choose
-   a version, Keep waiting and Give up. Keep waiting asks again after a week.
-4. **Part of it arrived**: nothing is thrown away. It goes under Needs attention
-   at once with the same buttons.
+   a version, Keep waiting and Give up, which stops the download. Keep waiting asks
+   again after a week.
+4. **Part of it arrived, or a person chose that very version**: nothing is thrown
+   away or swapped. It goes under Needs attention at once with the same buttons.
 
 A download under Needs attention for this reason keeps running. When data
 arrives, it goes on and leaves the list by itself.
 
 The searches run one after the other beside the health poll, for 20 minutes per
 check at most; the next check goes on from there. The limits of a general user
-apply to the other copy, with the dead one taken off.
+apply to the other copy, with the dead one taken off, unless an admin allowed
+the rest of the title.
 
 ## Decisions
 
@@ -95,5 +101,5 @@ is an honest "Nobody is sharing it" within a day, not a download.
 ## Rollout
 
 Contracts, downloader, gateway, then web and bot. Downloads that are dead at
-the update are replaced from the first check on. Remove this again if the other
+the update are replaced from about an hour after it. Remove this again if the other
 copies are nearly always dead too, and keep only the message.
