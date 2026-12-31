@@ -221,6 +221,7 @@ item, and a number on the menu link.
 | `GET /coming-up` | cards by group, for the person asking |
 | `POST /household/sign-in` | check with Jellyfin; answers the person, or waiting |
 | `GET /household`, `PUT` and `DELETE /household/{id}` | list, change role, name and Discord person, remove |
+| `POST /household/{id}/sign-out` | sign this person out on every device |
 | `GET`, `PUT /household/{id}/picture` | the picture |
 | `GET /attention` | the items the person may act on |
 | `POST /attention/{id}/{action}` | do it; refused when already done |
@@ -255,7 +256,8 @@ people are stored.
     and on the ready message.
 12. A new person is approved in the web UI only (user). The bot shows the item with a link, as
     [private-bot.md](private-bot.md) has it. Rejected: approving from Discord, where a stolen
-    account could let anyone in.
+    account could let anyone in. The gateway also refuses it, and any change of a role or a Discord
+    person, when an admin asks from Discord.
 13. 100 GB per request and 50 GB free to start with (user). Both can be changed.
 14. The library filters, deleting several titles and the notification centre are finished
     first (user), with the new names in them.
