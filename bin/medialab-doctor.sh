@@ -164,7 +164,7 @@ import json, sys, urllib.request
 url, env_file, timeout = sys.argv[1:]
 with open(env_file, encoding="utf-8") as lines:
     key = next(line.split("=", 1)[1].strip().strip("\"'") for line in lines if line.startswith("API_KEY="))
-request = urllib.request.Request(url, headers={"X-API-Key": key})
+request = urllib.request.Request(url, headers={"X-API-Key": key, "X-Medialab-Person": "emergency"})
 with urllib.request.urlopen(request, timeout=float(timeout)) as answer:
     print(len(json.load(answer)["leftovers"]))
 PY

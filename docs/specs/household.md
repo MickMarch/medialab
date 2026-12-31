@@ -264,13 +264,11 @@ people are stored.
 
 None.
 
-## Not verified yet
+## Tried on a throwaway Jellyfin
 
-To try before the part that needs it is built:
-
-- Jellyfin accepts a picture for a user with medialab's key. If not, pictures are kept by the
-  gateway and the TV does not show them.
-- medialab's Jellyfin key keeps working when the TV account is no longer an administrator.
+- Jellyfin accepts a picture for a user with medialab's key.
+- medialab's Jellyfin key keeps working, and the TV stays signed in, when the TV account is no
+  longer an administrator.
 
 ## Security
 
