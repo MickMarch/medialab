@@ -40,7 +40,8 @@ replacing episodes that are already in the library.
 
 ### 1. Before downloading
 
-The poll passes the title, year, origin countries and air date with every pick.
+The poll passes the title, year, TMDB id and air date with every pick; the
+downloader looks up the countries and other names.
 
 | Release name says | Result |
 |---|---|
@@ -69,6 +70,14 @@ Episodes a pack turns out not to contain are looked for again one by one.
 Limits on size and free space apply to each step. The choices "Search longer",
 "Accept fewer seeders" and "Episode by episode" and the matching notice go
 away. Seasons waiting for a choice continue with single episodes.
+
+A whole series is only taken in the chosen resolution, and one that is over a
+limit goes by season without asking anybody. When its download gets stuck, "Try
+another copy" goes on season by season.
+
+A season that fell back accepts single episodes with as few seeders as the last
+look for the pack did, and the pack is looked for again after a week. One check
+starts searches for 20 minutes at most and the next goes on from there.
 
 ### 3. After downloading
 
@@ -109,8 +118,8 @@ same two buttons. It deletes nothing by itself.
    name the country.
 3. Hold, not delete. The check can be wrong, and a download is slow to repeat.
 4. Whole-series packs were left out of season packs because a wrong parse could
-   place a wrong season. Files are placed by the season in their own name, and a
-   file without one is held.
+   place a wrong season. Files are placed by the season in their own name. A
+   file without one is not placed, and its episode is looked for by itself.
 
 ## Known limits
 
