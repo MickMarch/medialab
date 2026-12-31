@@ -1,6 +1,6 @@
 # Spec: the right show, and falling back by itself
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#274
 
 ## Problem
