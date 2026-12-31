@@ -1,6 +1,6 @@
 # Spec: colourful themes
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#272
 
 ## Problem
