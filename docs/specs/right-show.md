@@ -108,7 +108,11 @@ without it. Until somebody answers, "Try again" is refused.
 ### 4. Seeing which show it is
 
 When two shows in a result list share a name, each card shows its country and
-year. The title page and Coming Up show the same for such a show.
+year. The title page and Coming Up show the same for such a show, and so does
+what needs attention. A list compares its own results; the title page and
+Coming Up ask TMDB whether another show has the name. A name that already ends
+in its country gets none beside it. The country is written "USA", "UK" or as
+TMDB names it, and is left out when TMDB does not answer.
 
 ### 5. What is already there
 
