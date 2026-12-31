@@ -75,6 +75,10 @@ A whole series is only taken in the chosen resolution, and one that is over a
 limit goes by season without asking anybody. When its download gets stuck, "Try
 another copy" goes on season by season.
 
+A season that fell back accepts single episodes with as few seeders as the last
+look for the pack did, and the pack is looked for again after a week. One check
+starts searches for 20 minutes at most and the next goes on from there.
+
 ### 3. After downloading
 
 Before an automatic show download is placed, its sound languages and length are
