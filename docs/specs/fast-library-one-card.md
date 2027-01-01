@@ -1,6 +1,6 @@
 # Spec: the Library opens at once, and one card for a title
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#295
 
 ## Problem
