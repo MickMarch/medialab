@@ -56,8 +56,8 @@ through the list; single seasons and episodes get the same.
 
 | Endpoint | Does |
 |---|---|
-| `POST /titles/{type}/{id}/add` | adds a title, a season or an episode, and answers with its state |
-| `DELETE /titles/{type}/{id}/add` | takes back what that added |
+| `POST /titles/{type}/{id}/add` | adds a title, a season or an episode, and answers once that is written down |
+| `DELETE /titles/{type}/{id}/add` | takes back what that added in the last minute |
 
 The limits and who may add what stay as they are. The bot keeps its own way.
 
