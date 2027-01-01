@@ -1,6 +1,6 @@
 # Spec: one notification for the episodes of a season
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#299
 
 ## Problem

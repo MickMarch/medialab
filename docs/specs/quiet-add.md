@@ -1,6 +1,6 @@
 # Spec: Add to Library without a pop-up
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#298
 
 ## Problem
