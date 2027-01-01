@@ -1,6 +1,6 @@
 # Spec: Add to Library without a pop-up
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#298
 
 ## Problem
@@ -40,13 +40,13 @@ after adding.
 |---|---|
 | still searching | looking for it |
 | no good copy | not found, with the reason; it is looked for again like everything on the list |
-| only a lower resolution | not found, only in another quality; an admin can choose a version |
+| only a lower resolution | for an admin not found, only in another quality, to choose a version; for others it is taken, as before |
 | over the limit of who added it | waits for an admin |
 
 Only when a tap could not be kept at all, because the gateway does not answer, does the
 button come back, with "Not added. Try again." beside it.
 
-**Taking it back.** For ten seconds the badge has **Undo** beside it. After that, Cancel in
+**Taking it back.** For ten seconds the badge has **Undo** beside it, unless it was there before. After that, Cancel in
 Coming Up does it, as today.
 
 **In the gateway.** Adding answers as soon as it is written down, and the search follows in
@@ -56,8 +56,8 @@ through the list; single seasons and episodes get the same.
 
 | Endpoint | Does |
 |---|---|
-| `POST /titles/{type}/{id}/add` | adds a title, a season or an episode, and answers with its state |
-| `DELETE /titles/{type}/{id}/add` | takes back what that added |
+| `POST /titles/{type}/{id}/add` | adds a title, a season or an episode, and answers once that is written down, with whether it can be undone |
+| `DELETE /titles/{type}/{id}/add` | takes back what the same person added with it in the last minute, and nothing that was there before |
 
 The limits and who may add what stay as they are. The bot keeps its own way.
 

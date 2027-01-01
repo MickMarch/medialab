@@ -1,6 +1,6 @@
 # Spec: one notification for the episodes of a season
 
-Status: Approved
+Status: Shipped
 Issue: MickMarch/medialab#299
 
 ## Problem
@@ -28,7 +28,7 @@ What came in together is one line that grows. In Discord too.
 - News about dates stays one line each; the same news is not repeated already.
 - All, Ready to watch and News, the tabs at the top, stay as they are.
 
-**In Discord** the bot has one message per line. When an episode joins a line, the bot sends
+**In Discord**, when messages name titles (`full`), the bot has one message per line. When an episode joins a line, the bot sends
 the line as it is now and then deletes its earlier message. Sent first and deleted after, so
 that nothing is lost in between; when the deletion fails, the older message simply stays.
 Messages of news and of what needs an admin are not replaced.
