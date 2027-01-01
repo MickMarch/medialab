@@ -1,6 +1,6 @@
 # Spec: why a title is stuck, and settling it at once
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#286
 
 ## Problem
