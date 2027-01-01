@@ -1,6 +1,6 @@
 # Spec: the next episode starts when one finishes
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#291
 
 ## Problem
