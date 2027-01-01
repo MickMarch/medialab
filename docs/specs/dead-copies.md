@@ -50,6 +50,9 @@ All of these, checked by the health poll:
 The time counts from qBittorrent's own last activity (sending counts too), or from when the download
 was added, so a restart of medialab does not start it again.
 
+The 6 hours are for a download that stopped partway. One that never got any data is replaced
+after an hour; see `docs/specs/steady-downloads.md`.
+
 ### What happens
 
 1. **Nothing arrived yet**: another copy replaces it, as "Try another copy"
