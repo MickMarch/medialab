@@ -40,7 +40,8 @@ All of these, checked by the health poll:
 - it is not finished, not paused by a person, and got no data for 6 hours (a
   setting, 0 turns this off);
 - nobody with a whole copy is known, and the people connected do not have all
-  parts between them;
+  parts between them. After twice those hours without data it does not matter that a
+  tracker lists somebody, who is gone or cannot be reached (MickMarch/medialab#287);
 - qBittorrent reaches others: data came for some download lately, or a tracker
   answered. While it does not, for example without the VPN, nothing is dead;
 - all of this held for an hour on end while medialab watched. Trackers take a
