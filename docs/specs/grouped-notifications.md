@@ -1,6 +1,6 @@
 # Spec: one notification for the episodes of a season
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#299
 
 ## Problem
@@ -10,7 +10,7 @@ page and hides the rest, and the bell counts each of them.
 
 ## Goal and non-goals
 
-What came in together is one line that grows. Not meant: fewer messages in Discord.
+What came in together is one line that grows. In Discord too.
 
 ## Design
 
@@ -28,6 +28,11 @@ What came in together is one line that grows. Not meant: fewer messages in Disco
 - News about dates stays one line each; the same news is not repeated already.
 - All, Ready to watch and News, the tabs at the top, stay as they are.
 
+**In Discord** the bot has one message per line. When an episode joins a line, the bot sends
+the line as it is now and then deletes its earlier message. Sent first and deleted after, so
+that nothing is lost in between; when the deletion fails, the older message simply stays.
+Messages of news and of what needs an admin are not replaced.
+
 The gateway keeps storing each episode by itself and groups when it is asked, so the time
 between can be changed later, and what is there already is grouped as well. An episode knows
 its season from its download.
@@ -36,6 +41,9 @@ its season from its download.
 
 1. Group when reading, not when storing. Undoing or changing it loses nothing.
 2. By season and not by show: that is what somebody starts to watch.
+
+3. Replacing the Discord message instead of editing it: an edited message does not notify, and
+   stays far up in the chat.
 
 ## Open questions
 
@@ -46,8 +54,10 @@ None.
 - medialab-orchestrator: 24 hours counted from the last one, not the first; two seasons;
   downloads without an episode; deleted downloads; seen before and after one is added; the
   count.
+- medialab-bot: the second episode replaces the message of the first; the deletion fails; a
+  restart in between; another season; two people who both get it.
 - medialab-web: one and several episodes, what is new, opening, each tab.
 
 ## Rollout
 
-Contracts, gateway, web UI.
+Contracts, gateway, bot and web UI.

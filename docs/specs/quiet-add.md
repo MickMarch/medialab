@@ -1,6 +1,6 @@
 # Spec: Add to Library without a pop-up
 
-Status: Draft
+Status: Approved
 Issue: MickMarch/medialab#298
 
 ## Problem
@@ -28,7 +28,7 @@ What a tap adds:
 | On | Adds |
 |---|---|
 | a movie | the movie; when it is not out yet, as soon as it is |
-| a show | see open question 1 |
+| a show | the whole show, with new episodes while it is running |
 | a season or an episode | just that |
 
 The choices of today (seasons, resolution, numbering) stay on the title's page, before and
@@ -66,10 +66,12 @@ The limits and who may add what stay as they are. The bot keeps its own way.
 1. The result is in Coming Up and not in a short message at the edge of the page: a message
    covers what somebody looks at, and is gone when they look.
 2. Undo instead of asking first. Asking is the pop-up this is about.
+3. One tap on a show adds all of it, which is what the form starts with today. The limits per
+   person hold, and less can be chosen on its page.
 
 ## Open questions
 
-1. What one tap on a show adds: the whole show with new episodes, or only its first season.
+None.
 
 ## Test plan
 
