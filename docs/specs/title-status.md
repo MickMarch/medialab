@@ -47,7 +47,8 @@ searched for).
 Every title on Coming Up is the same card, in every section: poster, name, one line of
 status, who added it. That includes Out at home, In cinemas now, the dated titles, No date yet
 and Cancelled or ended, which keep their order and headings. A card with nothing
-to open does not open.
+to open does not open. Who added a title that is not out yet comes with part 2, since the
+shared model does not carry it.
 
 - Every card of a known title has **Open page**. Today only the name leads there, which is
   easy to miss.
