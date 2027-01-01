@@ -42,6 +42,15 @@ When a spot comes free, only episodes that were not looked for since the last re
 are searched, and nothing when there are none. What was not found is looked for again at the
 next regular check, as today. The pace of searches from MickMarch/medialab#288 applies.
 
+A stalled download loses its spot once medialab saw it like that for ten minutes, while
+qBittorrent reached others: after a night asleep, downloads need a moment to go on. When
+nothing of a show gets data and no tracker answers, the regular check still tries one more.
+After an error a show rests ten minutes, and after a refused download, which leaves a job
+under Needs attention, until the next regular check.
+
+Another copy of one that never started comes on top of the number. It sends nothing yet
+when both happen, and holding its spot would hold up the show.
+
 When a download that lost its spot gets data again, the show can have more going than its
 number for a while. Nothing is stopped for it.
 
@@ -78,7 +87,7 @@ replaced before that. After three copies the last one keeps running while somebo
 
 - A finished, failed, deleted or stalled download starts the next episode; several at once
   make one check.
-- The number is never passed by new downloads; a pack counts as one; a stalled one that
+- New episodes never pass the number; a pack counts as one; a stalled one that
   comes back stops nothing.
 - No search for what was looked for since the last regular check.
 - Never started: replaced after the hour, after two with listed sharers; 0 turns it off.
