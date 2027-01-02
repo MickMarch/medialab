@@ -113,7 +113,6 @@ for an admin:
 |---|---|
 | Fewer sharers | any copy that lists at least one |
 | Lower quality | 480p, or a copy that names no resolution |
-| The whole season | a download with the full season, also when it lists few sharers |
 
 They can be combined. Nothing starts yet: medialab searches first and shows what it would get.
 
@@ -128,8 +127,6 @@ They can be combined. Nothing starts yet: medialab searches first and shows what
 - Copies that were dead before are left out, as today.
 - **Get these** replaces the stuck downloads that a copy was found for. Where part of an
   episode had arrived, the question says so, because that part is thrown away.
-- A whole season shows its size and how many of its episodes are ready already. Those
-  stay as they are: only the missing ones are put in the library.
 - What was accepted holds for this one time. Later episodes follow the usual rules.
 
 **In the bot**, `attention` shows one message per group instead of one per episode, with the same
@@ -139,9 +136,9 @@ choices as buttons, including what was found before anything starts.
 |---|---|
 | `GET /coming-up` | cards with counts and groups |
 | `GET /titles/{type}/{id}/status` | the same card for one title |
-| `POST /titles/{type}/{id}/groups/{group}/{action}` | Try again, Keep waiting or Give up for a group |
-| `POST /titles/{type}/{id}/groups/{group}/search` | starts a search with the chosen options (admin) |
-| `GET /titles/{type}/{id}/search` | its progress and what it found |
+| `POST /titles/{type}/{id}/attention/{action}` | one answer for the items it names; `run` on the card has the progress |
+| `POST /titles/{type}/{id}/search` | starts a search with the chosen options (admin); `search` on the card has its progress and what it found |
+| `DELETE /titles/{type}/{id}/search` | ends or forgets it (admin) |
 | `POST /titles/{type}/{id}/search/accept` | gets what was found (admin) |
 
 An action names the episodes that the person saw. What changed in the meantime is left out, and
@@ -181,13 +178,12 @@ lead to the same page.
 
 ## Open questions
 
-1. Can a whole season be downloaded next to episodes that are ready, with only the missing
-   ones put in the library? To be tried with a real season before part 3 is built. If not,
-   the option says which files it replaces.
+None. A movie that was not found has Choose a version instead of Other options. Downloading a whole season as a third option was dropped: a check found no season
+download with enough sharers, and it was the most work.
 
 ## What is not known yet
 
-Whether fewer sharers or a whole season get more than now. The numbers of the search
+Whether fewer sharers or lower quality get more than now. The numbers of the search
 sites were wrong most of the time for the show this came from. If these options hardly ever
 bring a working copy, they are removed and the reasons stay.
 
