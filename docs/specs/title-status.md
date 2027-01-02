@@ -178,7 +178,7 @@ lead to the same page.
 
 ## Open questions
 
-None. Downloading a whole season as a third option was dropped: a check found no season
+None. A movie that was not found has Choose a version instead of Other options. Downloading a whole season as a third option was dropped: a check found no season
 download with enough sharers, and it was the most work.
 
 ## What is not known yet
